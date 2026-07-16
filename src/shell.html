@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#141b2c">
+<title>CaseBoard</title>
+<!-- use-credentials: manifest/icon fetches are anonymous by default, which 401s
+     behind basic auth (lab.) and silently kills installability. Harmless on open hosts. -->
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAK9UlEQVR4nO2be4xdVRXGf2vvc+/MffS2tIUyMn1BQ19QBOTRkWaIJkSNUtCMolEeEjUKGiUxGkVK0RASY3yBxGiCbxNHAjGGxBAJk2BbwIoPmGmxoNMHhBaBmTn3ffZe/nHuPDvD3Omc206iX3ImmXPPWWd939l77bX32UuYOwR2CN2Pm+7GiTAM5QTszBv5fF4B+gD6rvSwUwFt1fMM3d1Bq4wnhthH0+zlzbw5oafH0NvrRk+sOb9rPZHd4MWvBJ/T5uy0BIIJxXAE/MDgs7v3M9oCenosvb2eWVrELI7vMLDTA6zasm2tOn+DKNeCbjLGBsgp4z0ZqnjvHMiAIA87op8e7t9zIP5xnMN0mJlBrKBbsWVLrs0VvgZ8xhizSNWj3oOqo4X9bY4QRKyIQYxBnSupyP1htXbXaweeGh7lMv2N06Fxw1mbL73AkvqFNcF5ztVR1UhETOO++b1+sZP/12n9mwsUUFX1IhIYG+Cd26eu9rFD+5/+M93dAX190XFuHG+nx0KvW7mxa5sY83sjUnDO1UUIpr/+BH2NSqCjDUgglU3OPKgqkbEmhWpRvd9+cGD3H6drCVOeGPeXzg1bzzPW/kmgoN45ZOrrOhEIyITgvGY75FYBCqWX4N8Pgfr4Op01djUHVSfGWKCkzm07uG/PX6bGhInDmgB0XHxxVsrSKyIFdVFy5NVBVIR6CCu2wubPgas0vMjAa8/Cy49DahHY9kYXmacIIla9d2JtFrG/Wb++68L9+ynGDsXGx19JT4+BnT5VarvD2tQGdVGUGHlfgyALq94L51wHb3kH1IagNtw4hqCjO/5t9fsglY/vSaJLiFh1LjJBcE7Z8nXY6WOuY94BsRC+Y9PbV6VgH2gbcwx0IoIcNywK4FCTQd92Nyy7ADQCH4ErTzCvYDNgApAAXn8OefrLSFQEYyfEisbVqqjOqXXEGaJIpOimQ8/temGUc6xEd7cBCNTfbKzNoKOdsTkYY3DOERaLjIRFwrDISBgSFkuMvH6USuF8ZPkFUDkWv+2oNMW8xOdqQ1A5iizdTHXxhYy8fpQwLMW2wobtYhHnHMY0nezFD1D1xtg0qp+cyFnGLqDHrNx4+O/G2I2qXmkynTTGEBaLLC4U2Lj+HIIghSqIgGKwrsir+S5eKHyIwJfRWcwKnshkWTv8IGeEfTibQ/BjNqOozsD+FxgaHiafy+H9jDnOVHgRY9T7A6dnq5v27t0bjQpgAL92yxXnusj3A033e2MMYVjkiq5L+eY3vsKa1avi5LAhq/OQNvDrPRVueeANluaFaBZ/AwP/CZVvf3QJN25rp+bBjmqmcW/49+BBvnj73Tyx6yny+TmJoCD4wG85/Pfdz8IOY0abgq9Fm42xtpHhzQoRoVav03HmGdz/3XtYt3YV5WqdSjWiUhk/nHOctVhxCqWaEjmoz3BEDso1JfLQeZrivZtkq1KNKFfrrFu7ivu/ew8dZ55BrV6fJvbMRF+9sVZwnAdA9+NmbEqrxnQ2cvumoosxhlKpRNfll3Dm8iUMhVWsMWPBUEQIrFCpQ9e5aXZcm2N53rI0LyzLC8tyU468sDQvLM0bbt+eo3tDmnINAiuTbFpjGAqrnLl8CV2XX0KpVJpLPIiHPq8rAS4OQwlG5/KK5pq1MtFcpr0dVcWY6d+CCNQiuO3dOW7clqFSByPHqyyAV2gLYNkiQ6mqM861jBFUlUx7+wmlCoqMcZ33/F5Vm2qCYVnJpoV8OzM7LXEfD8vKbC9VROY6FE6Lk7bAYQw4BXfcdGQKhFnJJ4mTusIjY38WDk6i1gsTLWsBMjbdSMLYcdlwYmiJACKCc00nJ03BWpNI0JuKxAUQEQZffpXhYiUeGufrs4D3SiHXzuqO5YmL8P8YkLRBVWV1x/L/3S4AvGlmOB+brUDLgmDSnwxUWyNCC4Ig1CNHrV4nuaxHSadSpAKT+HDYghYgvHjkGCPFcmLdwHkln21nw+oOkv4W05IucNqiLClr4lnbPG15D0aU5YszWAP12eYSc0RLRoEVyxazYllhXnYEiDzk2oRiVTnwiiNIe5ZkDSPlZHyFFrUA11iiOpEOoI37IqcUsoa/Dtb47M9GOPBKROdSy73XF7hoTXLpS0sSofl8OIzJQyFreGawznX3DTHwUkSuTdj/csSdD4VE8/6MOI4FlwnG5IVnBut8+L4h3ih5FmfixdRCRjg24inX4siSRDhcUAJMRz6bjskHBl4vKtsvauO0XNy+khhjEhfAa7wc7nwcwZvFTOSdh8DC0WHlxm0ZvvTeHGEluaEw0SCoCpm0TFrHH6no+P8zYDbyx4aVj769ne9dX6AWaaLJUGICeIVsWvjHoYh7Hy1SrsHHuzO8c3OakfLMIjRL/vvXF6jV4+8LSabZiQmQsvDKkOOGHw7x4tGIdCA8+myV+24o0HNZO8NlJZgiwomQNwIJDgLJCZBtEx59LuLgfxwdSwzOx197bvnpMMBxIpwo+aSRmAC1CM4+w5JNC5UodtYaaE/JcSKgC4M8JDgKlKrK+SsDbr8mx3BJ4y0YOlmE3icrFDKyYMhDgi3AGggryqffmcU5+NqDIUuyMkmEz/xkmHQgrFthue7eIYbKp5Y8JDwMGoGRsnLrVVkUuGOKCG0p4Qu/HKY9JQuCPLRgMmRMLMJnr8oCk0UIbDzDGy4rmdSpJw+tWBHiTURo/B7YOG841eShhbPBiSLc9YE8bzQC4yi51AIgDxCM7rkXpZSk4akiCPDV34bk28Aa4eVhz43bMnF6e5LJCzLGNegbPWnM4UaSnZgbE0W49aosmbTwnT8UqUbw+XfluPP9eWrRSSUvAF70EMDefF4D+voayze+33v1c90cOdtGBWF8iLz5ygxXX9RGta50LrOUqvHE5kTIN7sxY4qzxjunavxzAPRd6Q3gARnc2PlPVZ4XMdo4N6sDNrAcPHxkTATnPN5Pf6CeoaIj36YsXwRDRYdzHtWZ75nuiO+JyR88fAQb2Ga/F3gRI6j/12I/si8+tVPjUaC729LbG8mmrQ+KMV/VyDlE3jRAeu/J53Ls2vM0Dz/yGNe85x3NOBGLB7Snm758Wjz8yGPs2vN083sFVb1YY9T7h/r7+2uj2+cnbZVdvf6yNWrtPiBFE0t7IkIUOQJr+cRNH+GKrkuxtrWbTpyLeGLXU/zogV8ROUfQXAtoFFOJi7yc99K+J56nwXmcYGMvfefGrd8KgvRtPqpFiMzKRkTw3jMyEpJKp+Ita62qI5G45dVrdRYtymNMkx9MVSMTpAMX1X9waGDXLRPrBqZs2N0hp296PJvR+jNi7bpmt8uLyJgzrfqIOfFZo6I3Sd6JtVa9DkoqeOvg364cnlheN7GfK8Cx/r5Q0A+iviTGNLVzNA6AbsypVh5xIHTNkzfGqmrVafShwb/1vTGR61QBaOylt4MDu59R768GimKtVaVO6xp2K6CqGom1VqHifHTtkYEnn6Snx06tIJs+yDUiZOe5Wy8xKftza8x656KJRVMLajl9AvzEoil1/gV17vqD+3fvmkPRVAONQHH22Rcvjtrb7hQxnxJjMurjsXshl81576qC/tipv+Nw/57X5l42N4bxAqM153et997chOp2YIOxCVTTJAj1DlV9Xgy/U28eONj/RH/8S1wFN9N9cy+d7e4OOl/TjeKjTeJlJaI5VT3FpbP+sGAGlrVX+vfu3VsHmi6dnQv+Z4unp7lnvHz+VJXOjyKfz+t8yuf/C6d9iABB+DrgAAAAAElFTkSuQmCC">
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   PTM v2.5.0 — "Modern SaaS" redesign
+   Token-driven theme system: light (default) + dark via html[data-theme="dark"].
+   Every color in the app (including inline styles in HTML/JS) references
+   these variables — add/adjust themes HERE, not in components.
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  color-scheme:light;
+  /* surfaces */
+  --bg:#eef1f6;            /* page */
+  --card:#ffffff;          /* raised surface */
+  --card-2:#f8fafc;        /* inset surface (output boxes, wells) */
+  --hairline:#eef2f6;      /* faint separators inside cards */
+  --border:#d3dae4;        /* input & button borders */
+  --border-2:#e3e9f0;      /* card borders */
+  /* text */
+  --ink:#101828;           /* headings, strong text */
+  --text:#1f2937;          /* body */
+  --muted:#61708a;         /* secondary */
+  --muted-2:#48566e;       /* labels */
+  /* accent (indigo) */
+  --accent:#4f46e5;
+  --accent-hover:#4338ca;
+  --accent-soft:#eef1fe;
+  --accent-border:#c3ccf7;
+  --accent-ink:#3730a3;
+  --accent-glow:rgba(79,70,229,.14);
+  /* semantic: red */
+  --red:#dc2626; --red-strong:#b91c1c; --red-soft:#fef2f2; --red-border:#fca5a5; --red-ink:#991b1b;
+  /* semantic: amber */
+  --amber-strong:#b45309; --amber-soft:#fdf6e3; --amber-border:#f3d77e; --amber-ink:#7a5200;
+  /* semantic: green */
+  --green:#16a34a; --green-strong:#15803d; --green-soft:#effaf2; --green-border:#8fe0ab; --green-ink:#156134;
+  /* semantic: blue-info (kept distinct from accent for court/info chips) */
+  --info-soft:#e9f1fe; --info-border:#a3bff5; --info-ink:#1c3d8f;
+  /* semantic: purple (CAM / escalated) */
+  --purple-soft:#f1edfe; --purple-border:#c9b8f5; --purple-ink:#5b21b6;
+  /* sidebar */
+  --sb-bg:#141b2c;
+  --sb-border:#26314a;
+  --sb-text:#96a7c2;
+  --sb-text-strong:#e7edf7;
+  --sb-heading:#6e83a6;
+  --sb-hover:#1e2740;
+  --sb-active:#252f4d;
+  --sb-kbd:#26314a;
+  /* misc */
+  --shadow-1:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+  --shadow-2:0 4px 14px rgba(16,24,40,.10);
+  --shadow-pop:0 24px 70px rgba(10,15,30,.30);
+  --scrim:rgba(10,15,28,.52);
+  --on-accent:#ffffff;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e1219;
+  --card:#161c26;
+  --card-2:#1b2230;
+  --hairline:#232c3c;
+  --border:#33405a;
+  --border-2:#242e42;
+  --ink:#eaf0f9;
+  --text:#d3dceb;
+  --muted:#8b9bb5;
+  --muted-2:#a8b6cc;
+  --accent:#818cf8;
+  --accent-hover:#9aa3fa;
+  --accent-soft:#1e2440;
+  --accent-border:#3d478a;
+  --accent-ink:#c0c7fd;
+  --accent-glow:rgba(129,140,248,.16);
+  --red:#f87171; --red-strong:#fca5a5; --red-soft:#2a1a1e; --red-border:#7f3b42; --red-ink:#fda4af;
+  --amber-strong:#fbbf24; --amber-soft:#2a2314; --amber-border:#7c6524; --amber-ink:#fcd34d;
+  --green:#4ade80; --green-strong:#86efac; --green-soft:#132a1d; --green-border:#2f6e48; --green-ink:#86efac;
+  --info-soft:#16233c; --info-border:#33518c; --info-ink:#93b4f5;
+  --purple-soft:#241d3d; --purple-border:#584a8f; --purple-ink:#c4b5fd;
+  --sb-bg:#0a0e16;
+  --sb-border:#1d2637;
+  --sb-text:#8b9bb5;
+  --sb-text-strong:#eaf0f9;
+  --sb-heading:#5d6f8f;
+  --sb-hover:#151c2b;
+  --sb-active:#1c2438;
+  --sb-kbd:#1d2637;
+  --shadow-1:0 1px 2px rgba(0,0,0,.35);
+  --shadow-2:0 4px 14px rgba(0,0,0,.45);
+  --shadow-pop:0 24px 70px rgba(0,0,0,.6);
+  --scrim:rgba(2,4,10,.66);
+  --on-accent:#0e1219;
+}
+
+/* ── base ─────────────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,sans-serif;font-size:14px;background:var(--bg);color:var(--text);min-height:100vh}
+::selection{background:var(--accent-glow)}
+.app{display:flex;min-height:100vh}
+
+/* ── sidebar ──────────────────────────────────────────────────── */
+.sidebar{width:216px;background:var(--sb-bg);color:var(--sb-text);display:flex;flex-direction:column;flex-shrink:0;position:fixed;top:0;left:0;bottom:0;z-index:10;overflow-y:auto;border-right:1px solid var(--sb-border)}
+.sidebar-brand{padding:18px 16px 14px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sb-heading);border-bottom:1px solid var(--sb-border)}
+.sidebar-brand span{display:block;font-size:15px;font-weight:650;color:var(--sb-text-strong);letter-spacing:.01em;text-transform:none;margin-top:3px}
+.nav-section{padding:16px 18px 6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sb-heading);margin-top:2px}
+.nav-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:calc(100% - 16px);margin:1px 8px;text-align:left;padding:8px 11px;background:none;border:none;border-radius:8px;cursor:pointer;font-size:13px;color:var(--sb-text);transition:background .15s,color .15s;font-family:inherit}
+.nav-btn:hover{background:var(--sb-hover);color:var(--sb-text-strong)}
+.nav-btn.active{background:var(--sb-active);color:var(--sb-text-strong);font-weight:600;box-shadow:inset 2.5px 0 0 var(--accent)}
+.sidebar-spacer{flex:1}
+.sidebar-footer{padding:12px 14px;border-top:1px solid var(--sb-border);display:flex;flex-direction:column;gap:6px}
+.sidebar-foot-btn{display:block;width:100%;text-align:center;padding:7px 10px;border:1px solid var(--sb-border);border-radius:8px;background:none;cursor:pointer;font-size:12px;color:var(--sb-text);font-family:inherit;transition:all .15s}
+.sidebar-foot-btn:hover{background:var(--sb-hover);color:var(--sb-text-strong)}
+.density-row{display:flex;gap:4px}
+.density-row .density-opt{flex:1;padding:6px 6px}
+.density-opt.active,.theme-opt.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.density-opt.active:hover,.theme-opt.active:hover{background:var(--accent-hover);color:var(--on-accent)}
+/* theme switcher (v2.5.0) reuses the density segmented pattern */
+.theme-row{display:flex;gap:4px}
+.theme-row .theme-opt{flex:1;padding:6px 4px}
+/* v2.7.0 reception role: the app IS the Front Desk screen — hide every other nav item,
+   the backup/density/theme footer clutter, and bump the check-in UI for readability. */
+body.role-reception .nav-section,
+body.role-reception .nav-btn,
+body.role-reception .sidebar-foot-btn:not(#sync-chip),
+body.role-reception .density-row,
+body.role-reception .theme-row{display:none}
+body.role-reception .nav-btn[data-panel="frontdesk"]{display:flex}
+body.role-reception #reception-setup-link{display:block}
+#reception-setup-link{display:none;font-size:11px;color:var(--sb-text);text-align:center;text-decoration:underline;cursor:pointer}
+/* v2.9.0 staff paging: the Page-team button carries its own class (not .nav-btn /
+   .sidebar-foot-btn) so the reception role's hide-everything rules leave it alone —
+   reception is the #1 sender ("stepping away, can someone cover the desk?"). */
+.pg-btn{display:block;width:calc(100% - 32px);margin:2px 16px 12px;padding:8px 10px;background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;text-align:center;font-family:inherit}
+.pg-btn:hover{background:var(--accent-hover)}
+body.role-reception .pg-btn{font-size:14px;padding:10px 12px}
+.pg-chip{display:inline-block;background:var(--card);color:var(--ink);border:1px solid var(--border);border-radius:14px;padding:4px 11px;font-size:12.5px;cursor:pointer;margin:0 6px 6px 0}
+.pg-chip:hover{border-color:var(--accent);color:var(--accent)}
+body.role-reception #panel-frontdesk{font-size:15px}
+body.role-reception #fd-search{font-size:17px;padding:14px 16px;max-width:640px}
+body.role-reception #fd-search-results .btn,body.role-reception #fd-connect-btn{font-size:15px;padding:11px 18px}
+body.role-reception #fd-search-results input{font-size:14px;padding:9px 11px}
+/* v2.7.0 reception flags on front-desk rows (UDS / initial paperwork) */
+.fd-flag{font-size:12px;color:var(--amber-ink);font-weight:600;margin-top:3px}
+body.role-reception .fd-flag{font-size:14px}
+/* v2.7.0 sync-status chip: green = data current, amber = checking/overdue, red = not connected */
+#sync-chip.sync-chip-ok{border-color:var(--green-border);color:var(--green-ink);background:var(--green-soft)}
+#sync-chip.sync-chip-mid{border-color:var(--amber-border);color:var(--amber-ink);background:var(--amber-soft)}
+#sync-chip.sync-chip-bad{border-color:var(--red-border);color:var(--red-ink);background:var(--red-soft);font-weight:700}
+body.density-comfortable .card{padding:24px 26px}
+body.density-comfortable .sd-row{padding:15px 18px;font-size:14px}
+body.density-comfortable .sync-row{padding:12px 15px;font-size:14px}
+body.density-comfortable .daily-row{padding:16px 19px}
+body.density-comfortable .alert-row{padding:13px 16px;font-size:14px}
+body.density-comfortable .client-name{font-size:16px}
+body.density-comfortable .client-detail{font-size:14px}
+body.density-comfortable .daily-name{font-size:15px}
+body.density-comfortable .daily-meta{font-size:14px}
+.sidebar-date{font-size:12px;color:var(--sb-heading);text-align:center;padding:0 0 6px}
+.sidebar-hint{font-size:12px;color:var(--sb-heading);text-align:center;padding:4px 0 0;line-height:1.7}
+.sidebar-hint kbd{background:var(--sb-kbd);border-radius:4px;padding:1px 5px;font-family:inherit;font-size:12px;color:var(--sb-text)}
+
+/* ── layout / panels ──────────────────────────────────────────── */
+.main{margin-left:216px;flex:1;padding:24px 28px;max-width:1080px}
+.panel{display:none}
+.panel.active{display:block;animation:panelIn .18s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.panel-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;margin:-24px -12px 18px;padding:20px 12px 12px;background:linear-gradient(to bottom,var(--bg) 82%,transparent)}
+.panel-title{font-size:21px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.panel-subtitle{font-size:12px;color:var(--muted);margin-top:3px}
+
+/* ── buttons ──────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:9px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:13px;font-weight:550;color:var(--text);font-family:inherit;transition:all .15s;white-space:nowrap;box-shadow:var(--shadow-1)}
+.btn:hover{background:var(--card-2);border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 1px 2px var(--accent-glow),var(--shadow-1)}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.danger{color:var(--red);border-color:var(--red-border)}
+.btn.danger:hover{background:var(--red-soft)}
+.btn.danger-solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn.danger-solid:hover{background:var(--red-strong);border-color:var(--red-strong)}
+.btn.release,.btn.success{color:var(--green-strong);border-color:var(--green-border)}
+.btn.release:hover,.btn.success:hover{background:var(--green-soft)}
+.btn.sm{padding:5px 11px;font-size:12px}
+.btn.copy{background:var(--green-soft);border-color:var(--green-border);color:var(--green-ink)}
+.btn.copy:hover{filter:brightness(.97)}
+.btn-divider{border-left:1px solid var(--border-2);margin:0 6px;align-self:stretch}
+.btn-row{display:flex;gap:8px}
+.btn-row .btn{flex:1}
+
+/* ── cards & stats ────────────────────────────────────────────── */
+.card{background:var(--card);border-radius:14px;border:1px solid var(--border-2);padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow-1)}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card-actions{display:flex;gap:7px;flex-shrink:0;flex-wrap:wrap}
+.card-missed{border-left:3px solid var(--red);background:var(--red-soft)}
+.card-secondary{color:var(--muted);font-size:13px;margin-top:6px;padding-top:6px;border-top:1px solid var(--hairline)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat-card{background:var(--card);border-radius:12px;border:1px solid var(--border-2);padding:16px 18px;box-shadow:var(--shadow-1)}
+.stat-card.alert-card{border-color:var(--red-border);background:var(--red-soft)}
+.stat-num{font-size:28px;font-weight:750;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat-num.red{color:var(--red)}
+.stat-label{font-size:11px;color:var(--muted);margin-top:5px;font-weight:650;text-transform:uppercase;letter-spacing:.06em}
+.sd-stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.sd-stat{background:var(--card);border:1px solid var(--border-2);border-radius:12px;padding:12px 14px;cursor:pointer;transition:all .15s;text-align:left;font-family:inherit;box-shadow:var(--shadow-1)}
+.sd-stat:hover{border-color:var(--accent);box-shadow:0 2px 10px var(--accent-glow)}
+.sd-stat .sd-stat-n{font-size:24px;font-weight:750;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+.sd-stat .sd-stat-l{font-size:11px;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.06em;font-weight:650}
+.sd-stat.alert{border-color:var(--red-border);background:var(--red-soft)}
+.sd-stat.alert .sd-stat-n{color:var(--red)}
+
+/* ── alerts / rows ────────────────────────────────────────────── */
+.alert-section{margin-bottom:16px}
+.alert-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:8px}
+.alert-row{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;border-radius:10px;margin-bottom:8px;font-size:13px;border:1px solid transparent}
+.alert-missed{background:var(--red-soft);border-color:var(--red-border);color:var(--red-ink)}
+.alert-report{background:var(--amber-soft);border-color:var(--amber-border);color:var(--amber-ink)}
+.alert-court{background:var(--info-soft);border-color:var(--info-border);color:var(--info-ink)}
+.alert-name{font-weight:600}
+.alert-detail{color:inherit;opacity:.78;font-size:13px;margin-top:2px}
+.alert-row.clickable{cursor:pointer;transition:transform .1s,box-shadow .15s}
+.alert-row.clickable:hover{box-shadow:var(--shadow-2);transform:translateX(2px)}
+.alert-row.clickable::after{content:'\2192';opacity:0;margin-left:10px;transition:opacity .15s;font-weight:700}
+.alert-row.clickable:hover::after{opacity:.5}
+.empty-state{text-align:center;padding:38px 20px;color:var(--muted);font-size:13px;background:var(--card);border-radius:14px;border:1px dashed var(--border);box-shadow:none}
+
+/* ── client rows / badges ─────────────────────────────────────── */
+.client-name{font-size:15px;font-weight:650;color:var(--ink);margin-bottom:4px}
+.client-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:5px}
+.client-detail{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-top:3px}
+.client-detail span{display:flex;align-items:center;gap:4px}
+.missed-badge-row{background:var(--red-soft);border:1px solid var(--red-border);border-radius:8px;padding:5px 10px;font-size:12px;color:var(--red-ink);margin-top:6px;display:flex;align-items:center;gap:6px}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:650;letter-spacing:.02em}
+.badge-MIN{background:var(--green-soft);color:var(--green-ink)}
+.badge-MED{background:var(--amber-soft);color:var(--amber-ink)}
+.badge-MAX{background:var(--red-soft);color:var(--red-ink);font-weight:700;border:2px solid currentColor;padding:1px 7px}
+.badge-gps{background:var(--info-soft);color:var(--info-ink)}
+.badge-cam{background:var(--purple-soft);color:var(--purple-ink)}
+.badge-none{background:var(--card-2);color:var(--muted-2);border:1px solid var(--border-2)}
+.badge-reported{background:var(--green-soft);color:var(--green-ink)}
+.badge-failed{background:var(--red-soft);color:var(--red-ink)}
+.badge-pend{background:var(--amber-soft);color:var(--amber-ink)}
+.badge-resolved{background:var(--green-soft);color:var(--green-ink)}
+.badge-unres{background:var(--red-soft);color:var(--red-ink)}
+.badge-esc{background:var(--purple-soft);color:var(--purple-ink)}
+.badge-setup{background:var(--amber-soft);color:var(--amber-ink)}
+.badge-yours{background:var(--info-soft);color:var(--info-ink)}
+.badge-forphone{background:var(--green-soft);color:var(--green-ink)}
+.badge-done{background:var(--green-soft);color:var(--green-ink)}
+.badge-cancelled{background:var(--card-2);color:var(--muted);text-decoration:line-through}
+.uds-chip{display:inline-block;background:var(--amber-soft);color:var(--amber-ink);border:1.5px solid var(--amber-strong);border-radius:5px;font-size:11px;font-weight:800;letter-spacing:.05em;padding:1px 6px;vertical-align:1px}
+.badge-initial{background:var(--info-soft);color:var(--info-ink);border:1.5px solid var(--info-ink);padding:2px 8px}
+.mon-chip{display:inline-block;padding:1px 7px;border-radius:20px;background:var(--card-2);border:1px solid var(--border);color:var(--muted-2);font-size:11.5px;font-weight:700;letter-spacing:.04em;vertical-align:1px}
+
+/* ── forms ────────────────────────────────────────────────────── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 17px;margin-bottom:13px}
+.form-grid.three{grid-template-columns:1fr 1fr 1fr}
+.form-grid.full{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:4px}
+.form-group label{font-size:11px;font-weight:650;color:var(--muted-2);text-transform:uppercase;letter-spacing:.05em}
+.form-group input,.form-group select,.form-group textarea{padding:8px 11px;border:1px solid var(--border);border-radius:9px;font-size:13px;font-family:inherit;color:var(--ink);background:var(--card);transition:border-color .15s,box-shadow .15s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.form-group textarea{resize:vertical;min-height:68px;line-height:1.5}
+.form-section{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);padding:14px 0 7px;border-top:1px solid var(--hairline);margin-top:4px}
+.form-section:first-child{border-top:none;padding-top:2px}
+.req-star{color:var(--red);font-weight:800;margin-left:1px}
+.req-legend{font-size:12px;color:var(--muted);margin:-6px 0 10px}
+.form-group input.invalid,.form-group select.invalid,.form-group textarea.invalid{border-color:var(--red);background:var(--red-soft)}
+.field-err{font-size:12px;color:var(--red);font-weight:600;margin-top:2px}
+.radio-group{display:flex;gap:18px;align-items:center;height:38px}
+.radio-group label{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;font-weight:normal;text-transform:none;letter-spacing:0;color:var(--ink)}
+input[type="radio"]{accent-color:var(--accent);width:15px;height:15px}
+input[type="checkbox"]{accent-color:var(--accent)}
+.cond-section{display:none}
+.cond-section.show{display:block}
+.cat-fields{display:none}
+.cat-fields.show{display:block}
+
+/* ── outputs / previews ───────────────────────────────────────── */
+.note-output-box{background:var(--card-2);border:1px solid var(--border-2);border-radius:10px;padding:16px;font-family:ui-monospace,'Cascadia Code',Consolas,monospace;font-size:12px;line-height:1.75;white-space:pre-wrap;max-height:420px;overflow-y:auto;color:var(--ink);margin-top:12px}
+.note-output-header{display:flex;justify-content:space-between;align-items:center;margin-top:18px;margin-bottom:7px}
+.note-output-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.client-preview{background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:10px;padding:12px 15px;margin-bottom:14px;font-size:13px}
+.client-preview-name{font-weight:700;font-size:14px;color:var(--ink);margin-bottom:5px}
+.client-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px 18px}
+.client-preview-item{color:var(--text);font-size:12px}
+.client-preview-item strong{color:var(--ink)}
+.email-box{background:var(--card-2);border:1px solid var(--border-2);border-radius:10px;padding:13px 15px;margin-bottom:10px;font-size:12px;line-height:1.8;white-space:pre-wrap;color:var(--ink);font-family:ui-monospace,'Cascadia Code',Consolas,monospace}
+.pdf-ready{display:none;background:var(--green-soft);border:1px solid var(--green-border);border-radius:9px;padding:9px 13px;font-size:13px;color:var(--green-ink);font-weight:500;margin-bottom:11px;align-items:center;gap:8px}
+.pdf-ready.show{display:flex}
+.log-report-box{background:var(--green-soft);border:1px solid var(--green-border);border-radius:11px;padding:14px 16px;margin-top:6px}
+.log-report-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--green-ink);margin-bottom:10px}
+.output-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:980px){.output-pair{grid-template-columns:1fr}}
+
+/* ── steps / IM ───────────────────────────────────────────────── */
+.steps{list-style:none;counter-reset:step;margin-bottom:14px}
+.steps li{counter-increment:step;display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--hairline);font-size:13px}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(step);min-width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.steps li span{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.im-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:16px}
+.im-metric{background:var(--card);border:1px solid var(--border-2);border-radius:12px;padding:14px 16px;text-align:center;box-shadow:var(--shadow-1)}
+.im-num{font-size:26px;font-weight:750;line-height:1;margin-bottom:3px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.im-num.green{color:var(--green)}
+.im-num.red{color:var(--red)}
+.im-num.amber{color:var(--amber-strong)}
+.im-lbl{font-size:11px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.05em}
+.im-card{background:var(--card);border:1px solid var(--border-2);border-radius:11px;padding:14px 16px;margin-bottom:8px;box-shadow:var(--shadow-1)}
+.im-card.failed-card{border-left:4px solid var(--red)}
+.im-card.reported-card{border-left:4px solid var(--green)}
+.im-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.im-card-name{font-size:14px;font-weight:650;color:var(--ink)}
+.im-card-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.im-card-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:5px}
+.im-card-notes{font-size:12px;color:var(--muted);border-top:1px solid var(--hairline);padding-top:7px;margin-top:6px}
+.im-card-actions{display:flex;gap:6px;margin-top:9px}
+
+/* ── toggles / toolbar ────────────────────────────────────────── */
+.missed-toggle{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:9px;border:1px solid var(--red-border);background:var(--red-soft);cursor:pointer;font-size:12px;font-weight:600;color:var(--red-ink);font-family:inherit;transition:all .15s}
+.missed-toggle.active{background:var(--red);border-color:var(--red);color:#fff}
+.missed-toggle:hover{filter:brightness(.97)}
+.missed-toggle.active:hover{background:var(--red-strong)}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.toolbar input[type="search"]{flex:1;min-width:220px;padding:8px 13px;border:1px solid var(--border);border-radius:9px;font-size:13px;font-family:inherit;background:var(--card);color:var(--ink)}
+.toolbar input[type="search"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.filter-chip{padding:6px 13px;border-radius:20px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:12px;font-weight:600;color:var(--muted-2);font-family:inherit;transition:all .15s}
+.filter-chip:hover{border-color:var(--muted)}
+.filter-chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.filter-count{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.pcw-chip{padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:12px;font-weight:600;color:var(--muted-2);font-family:inherit;transition:all .15s;margin:0 6px 6px 0}
+.pcw-chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* ── modals / dialogs ─────────────────────────────────────────── */
+.modal-overlay{display:none;position:fixed;inset:0;background:var(--scrim);z-index:100;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border-radius:16px;border:1px solid var(--border-2);padding:24px 26px;width:620px;max-width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-pop);animation:modalIn .16s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+.modal-title{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--hairline)}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;padding-top:14px;border-top:1px solid var(--hairline)}
+#client-modal .modal{display:flex;flex-direction:column;overflow:hidden}
+#client-modal .modal-scroll{flex:1 1 auto;overflow-y:auto;min-height:0;margin:0 -6px;padding:0 6px}
+#client-modal .modal-footer{flex:0 0 auto;margin-top:14px;background:var(--card)}
+/* v2.11.0 Schedule-an-initial: hide the fields supSaveIntake discards — intake mode shows exactly what gets saved */
+.modal-overlay.intake-mode .intake-hide{display:none}
+#app-dialog .modal{width:420px}
+#app-dialog-body{font-size:13px;color:var(--text);line-height:1.5;white-space:pre-line}
+#app-dialog-input-wrap input{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:9px;font-size:13px;font-family:inherit;color:var(--ink);background:var(--card)}
+
+/* ── toast & banners ──────────────────────────────────────────── */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;padding:9px 18px;border-radius:100px;opacity:0;transition:transform .25s,opacity .25s;z-index:999;white-space:nowrap;box-shadow:var(--shadow-2)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast button{background:none;border:none;color:var(--accent);font-weight:700;font-size:13px;cursor:pointer;margin-left:14px;font-family:inherit;padding:0}
+.toast button:hover{opacity:.8}
+#app-banners{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;flex-direction:column;gap:8px;max-width:560px;width:calc(100% - 32px)}
+.app-banner{display:flex;align-items:flex-start;gap:10px;background:var(--red-soft);border:1.5px solid var(--red);color:var(--red-ink);border-radius:11px;padding:11px 14px;font-size:13px;font-weight:600;box-shadow:var(--shadow-2)}
+.app-banner .app-banner-x{margin-left:auto;background:none;border:none;color:var(--red-ink);font-size:18px;line-height:1;cursor:pointer;font-weight:700;padding:0 2px;flex-shrink:0}
+
+/* ── misc rules ───────────────────────────────────────────────── */
+hr{border:none;border-top:1px solid var(--hairline);margin:3px 0 14px}
+.ico{width:13px;height:13px;vertical-align:-2px;flex-shrink:0;display:inline-block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.nav-badge{display:none;min-width:19px;height:19px;padding:0 6px;border-radius:10px;background:var(--sb-active);color:var(--sb-text);font-size:11px;font-weight:700;line-height:19px;text-align:center}
+.nav-badge.show{display:inline-block}
+.nav-badge.red{background:var(--red);color:#fff}
+.nav-badge.amber{background:var(--amber-strong);color:var(--on-accent)}
+html[data-theme="dark"] .nav-badge.amber{color:#0e1219}
+html:not([data-theme="dark"]) .nav-badge.amber{color:#fff}
+.rel-date{font-weight:700}
+.rel-today{color:var(--accent)}
+.rel-overdue{color:var(--red)}
+.setup-pulse{animation:setupPulse 1.5s ease-in-out infinite;border-radius:14px}
+@keyframes setupPulse{0%,100%{box-shadow:0 0 0 0 rgba(79,70,229,0)}50%{box-shadow:0 0 0 3px var(--accent-glow)}}
+@keyframes fdArrivalPulse{0%,100%{box-shadow:0 2px 8px rgba(0,0,0,.25)}50%{box-shadow:0 2px 8px rgba(0,0,0,.25),0 0 0 5px var(--accent-glow)}}
+.setup-chip{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:20px;background:var(--border-2);color:var(--muted);vertical-align:1px}
+.setup-chip.on{background:var(--accent);color:var(--on-accent)}
+.cms-link{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;text-decoration-color:var(--muted)}
+.cms-link:hover{color:var(--accent);text-decoration-style:solid;text-decoration-color:var(--accent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ── calendar ─────────────────────────────────────────────────── */
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cal-title{font-size:16px;font-weight:650;color:var(--ink)}
+.cal-nav{display:flex;gap:6px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cal-day{background:var(--card);border:1px solid var(--border-2);border-radius:10px;min-height:110px;padding:8px 9px}
+.cal-day.weekend{background:var(--card-2)}
+.cal-day.today{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
+.cal-day.past{background:var(--card-2);opacity:.72}
+.cal-day-header{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.cal-day-num{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1}
+.cal-day.today .cal-day-num{color:var(--accent)}
+.cal-chip{display:block;padding:3px 7px;border-radius:6px;font-size:11.5px;font-weight:600;margin-bottom:3px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s}
+.cal-chip:hover{opacity:.8}
+.cal-chip-MIN{background:var(--green-soft);color:var(--green-ink)}
+.cal-chip-MED{background:var(--amber-soft);color:var(--amber-ink)}
+.cal-chip-MAX{background:var(--red-soft);color:var(--red-ink)}
+.cal-chip-missed{background:var(--red-soft);color:var(--red-ink);border:1px solid var(--red-border)}
+.cal-chip-court{background:var(--info-soft);color:var(--info-ink);border:1px solid var(--info-border)}
+.cal-empty{font-size:12px;color:var(--muted);text-align:center;padding-top:8px}
+
+/* ── daily roster ─────────────────────────────────────────────── */
+.daily-row{background:var(--card);border:1px solid var(--border-2);border-radius:11px;padding:13px 16px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;transition:all .2s;box-shadow:var(--shadow-1)}
+.daily-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:2px 0 8px}
+.daily-time{display:inline-block;font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);font-size:13px;margin-right:2px}
+.hour-block{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start;border-top:1px solid var(--hairline);padding-top:6px;margin-bottom:2px}
+.hour-block.empty{padding-top:2px;margin-bottom:0}
+.hour-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:8px;text-align:right;font-variant-numeric:tabular-nums}
+.hour-body{min-height:26px}
+.hour-empty{color:var(--muted);font-size:12px;padding:5px 2px}
+.daily-row.reported{background:var(--green-soft);border-color:var(--green-border)}
+.daily-row.missed{background:var(--red-soft);border-color:var(--red-border)}
+.daily-name{font-size:14px;font-weight:650;color:var(--ink);margin-bottom:3px}
+.daily-meta{font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.daily-method-badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;background:var(--info-soft);color:var(--info-ink);margin-left:6px}
+.daily-method-badge.in-person{background:var(--purple-soft);color:var(--purple-ink)}
+.daily-actions{display:flex;gap:6px;align-items:center}
+.daily-check-btn{padding:7px 13px;border-radius:9px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:12px;font-weight:600;color:var(--text);font-family:inherit;transition:all .15s;display:flex;align-items:center;gap:5px}
+.daily-check-btn.reported-btn:hover{background:var(--green-soft);border-color:var(--green-border);color:var(--green-ink)}
+.daily-check-btn.missed-btn:hover{background:var(--red-soft);border-color:var(--red-border);color:var(--red-ink)}
+.daily-check-btn.active-reported{background:var(--green);border-color:var(--green);color:var(--on-accent)}
+.daily-check-btn.active-missed{background:var(--red);border-color:var(--red);color:#fff}
+.daily-summary{background:var(--card);border:1px solid var(--border-2);border-radius:12px;padding:14px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow-1)}
+.daily-summary-title{font-size:14px;font-weight:650;color:var(--ink)}
+.daily-summary-stats{display:flex;gap:18px;font-size:13px}
+.daily-summary-stats span{display:flex;align-items:center;gap:6px}
+.daily-summary-stats strong{font-size:16px}
+.daily-stat-reported{color:var(--green)}
+.daily-stat-pending{color:var(--amber-ink)}
+.daily-stat-missed{color:var(--red)}
+.next-method-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:600;background:var(--info-soft);color:var(--info-ink);margin-left:6px}
+.next-method-badge.in-person{background:var(--purple-soft);color:var(--purple-ink)}
+
+/* ── quick-find palette ───────────────────────────────────────── */
+.palette-overlay{display:none;position:fixed;inset:0;background:var(--scrim);z-index:200;align-items:flex-start;justify-content:center;padding-top:14vh;backdrop-filter:blur(3px)}
+.palette-overlay.open{display:flex}
+.palette{background:var(--card);border-radius:14px;width:560px;max-width:92vw;box-shadow:var(--shadow-pop);overflow:hidden;border:1px solid var(--border-2)}
+.palette input{width:100%;padding:15px 18px;border:none;font-size:15px;font-family:inherit;border-bottom:1px solid var(--border-2);background:var(--card);color:var(--ink)}
+.palette input:focus{outline:none}
+.palette-results{max-height:330px;overflow-y:auto}
+.palette-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 18px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--hairline)}
+.palette-item:hover,.palette-item.sel{background:var(--accent-soft)}
+.palette-item .p-name{font-weight:600;color:var(--ink)}
+.palette-item .p-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.palette-item .p-src{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);flex-shrink:0}
+.palette-empty{padding:22px 18px;font-size:13px;color:var(--muted);text-align:center}
+.palette-foot{padding:8px 18px;background:var(--card-2);font-size:12px;color:var(--muted);display:flex;gap:14px}
+.palette-foot kbd{background:var(--card);border:1px solid var(--border-2);border-radius:4px;padding:1px 5px;font-family:inherit;font-size:12px}
+
+/* ── alert processing ─────────────────────────────────────────── */
+.alert-card{background:var(--card);border:1px solid var(--border-2);border-radius:11px;padding:14px 16px;margin-bottom:8px;border-left:4px solid var(--border-2);box-shadow:var(--shadow-1)}
+.alert-card.disp-pending{border-left-color:var(--amber-border)}
+.alert-card.disp-unresolved{border-left-color:var(--red)}
+.alert-card.disp-escalated{border-left-color:var(--purple-border)}
+.alert-card.disp-resolved-contact,.alert-card.disp-resolved-equipment{border-left-color:var(--green)}
+.clause-group{border:1px solid var(--border-2);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--card-2)}
+.clause-group-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:8px}
+.clause{display:flex;align-items:flex-start;gap:8px;padding:4px 0;font-size:13px;color:var(--ink)}
+.clause input[type="checkbox"]{margin-top:3px;width:15px;height:15px;flex-shrink:0;cursor:pointer}
+.clause label{cursor:pointer;line-height:1.4;flex:1}
+.clause-sub{margin:4px 0 4px 23px;display:none}
+.clause-sub.show{display:flex;gap:8px;flex-wrap:wrap}
+.clause-sub input[type="text"],.clause-sub select{padding:5px 9px;border:1px solid var(--border);border-radius:7px;font-size:12px;font-family:inherit;flex:1;min-width:130px;background:var(--card);color:var(--ink)}
+
+/* ── CMS roster sync ────────────────────────────────────────── */
+.sync-drop{border:2px dashed var(--border);border-radius:12px;padding:26px 18px;text-align:center;color:var(--muted);font-size:13px;cursor:pointer;transition:all .15s;background:var(--card-2)}
+.sync-drop:hover,.sync-drop.over{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.sync-section{margin-top:16px}
+.sync-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.sync-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 12px;border:1px solid var(--border-2);border-radius:10px;margin-bottom:6px;font-size:13px;background:var(--card)}
+.sync-row.done{opacity:.55}
+.sync-row-main{flex:1;min-width:0}
+.sync-row-name{font-weight:600;color:var(--ink)}
+.sync-row-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.sync-diff{display:grid;grid-template-columns:100px 1fr 1fr auto;gap:8px;align-items:center;font-size:12px;padding:5px 0;border-top:1px solid var(--hairline)}
+.sync-diff .dv-app{color:var(--red-ink);text-decoration:line-through}
+.sync-diff .dv-or{color:var(--green-ink);font-weight:600}
+.sync-summary{background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--ink);margin-bottom:4px}
+
+/* ── start of day / misc rows ─────────────────────────────────── */
+.sd-new-card{background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:11px;padding:11px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;font-size:13px;color:var(--amber-ink)}
+.sd-new-card .sd-new-name{font-weight:700}
+.sd-new-card .sd-new-sub{font-size:12px;opacity:.85;margin-top:2px}
+.sd-row{background:var(--card);border:1px solid var(--border-2);border-radius:11px;padding:12px 15px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:center;box-shadow:var(--shadow-1)}
+.sd-row.sd-mine{border-left:4px solid var(--accent)}
+.sd-row.sd-others{opacity:.75}
+.sd-banner{border-radius:11px;padding:11px 15px;margin-bottom:10px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sd-banner.amber{background:var(--amber-soft);border:1px solid var(--amber-border);color:var(--amber-ink)}
+.sd-banner.block{background:var(--red-soft);border:1.5px solid var(--red-border);color:var(--red-ink);font-weight:600}
+.intake-phone-roster-badge{background:var(--green-soft);border:1px solid var(--green-border);border-radius:9px;padding:9px 13px;font-size:12px;color:var(--green-ink);font-weight:600;margin:4px 0 10px}
+
+/* ── violations ───────────────────────────────────────────────── */
+.viol-card{background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:11px;padding:14px 16px;margin-bottom:14px}
+.viol-row{border-top:1px solid var(--amber-border);padding-top:10px;margin-top:10px}
+.viol-row:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.viol-row textarea{width:100%;min-height:60px;padding:8px 10px;border:1px solid var(--border);border-radius:9px;font-size:12px;font-family:inherit;box-sizing:border-box;resize:vertical;background:var(--card);color:var(--ink)}
+
+/* ── scrollbars (webkit/electron) ─────────────────────────────── */
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:var(--muted);border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+
+</style>
+<script>/* v2.5.0 theme: applied before first paint; full logic near setDensity */
+try{var _t=localStorage.getItem('ptm_theme');var _d=_t==='dark'||(_t!=='light'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',_d?'dark':'light');}catch(e){}</script>
+</head>
+<body>
+<div class="app">
+<div class="sidebar">
+  <div class="sidebar-brand"></div>
+  <div style="padding:0 16px 10px;font-size:12px;color:var(--sb-text);letter-spacing:.04em" id="app-ver-label">v2.0</div>
+  <button class="pg-btn" id="pg-open-btn" onclick="pgOpenModal()" title="Send a message to every staff screen (banner + chime)">&#128227; Page team</button>
+  <div class="nav-section">Overview</div>
+  <button class="nav-btn active" data-panel="startday" onclick="showPanel('startday',this)"><span>Start of Day</span><span class="nav-badge amber" id="badge-startday"></span></button>
+  <button class="nav-btn" data-panel="daily" onclick="showPanel('daily',this)"><span>Today's Roster</span><span class="nav-badge amber" id="badge-pending"></span></button>
+  <button class="nav-btn" data-panel="calendar" onclick="showPanel('calendar',this)"><span>Reporting Calendar</span></button>
+  <button class="nav-btn" data-panel="im-roster" onclick="showPanel('im-roster',this)"><span>End of Day</span><span class="nav-badge red" id="badge-failed"></span></button>
+  <div class="nav-section">Clients</div>
+  <button class="nav-btn" data-panel="roster" onclick="showPanel('roster',this)"><span>Client Roster</span><span class="nav-badge red" id="badge-missed"></span></button>
+  <button class="nav-btn" data-panel="notes" onclick="showPanel('notes',this)"><span>Generate Note</span></button>
+  <button class="nav-btn" data-panel="phone-roster" onclick="showPanel('phone-roster',this)"><span id="nav-phone-roster-label">Phone Caseload</span></button>
+  <div class="nav-section">EM Alerts</div>
+  <button class="nav-btn" data-panel="alerts" onclick="showPanel('alerts',this)"><span>Alert Processing</span><span class="nav-badge amber" id="badge-alerts"></span></button>
+  <button class="nav-btn" data-panel="progress" onclick="showPanel('progress',this)"><span>Progress Reports</span></button>
+  <button class="nav-btn" data-panel="ftr" onclick="showPanel('ftr',this)"><span>Failure to Report</span><span class="nav-badge red" id="badge-ftr"></span></button>
+  <div class="nav-section">Team</div>
+  <button class="nav-btn" data-panel="frontdesk" onclick="showPanel('frontdesk',this)"><span>Front Desk</span><span class="nav-badge red" id="badge-frontdesk"></span></button>
+  <button class="nav-btn" data-panel="teamsync" onclick="showPanel('teamsync',this)"><span>Team Sync</span><span class="nav-badge amber" id="badge-teamsync"></span></button>
+  <div class="sidebar-spacer"></div>
+  <div class="sidebar-footer">
+    <div class="sidebar-date" id="sidebar-date"></div>
+    <button class="sidebar-foot-btn" id="sync-chip" onclick="syncChipClick(this)" style="display:none" title="Shared-data sync status"></button>
+    <a href="#" id="reception-setup-link" onclick="showPanel('teamsync');return false">Setup</a>
+    <button class="sidebar-foot-btn" onclick="exportData()" aria-label="Export backup">&#8595; Export backup</button>
+    <label class="sidebar-foot-btn" for="importFile" style="cursor:pointer" aria-label="Import backup">&#8593; Import backup</label>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+    <button class="sidebar-foot-btn" id="bk-btn" onclick="bkOpenModal()" style="display:none">&#8635; Auto-backups</button>
+    <button class="sidebar-foot-btn" id="pwa-install-btn" onclick="pwaInstall()" style="display:none">&#8853; Install app</button>
+    <div class="density-row" role="group" aria-label="Text density">
+      <button class="sidebar-foot-btn density-opt" data-density="comfortable" onclick="setDensity('comfortable')">Comfortable</button>
+      <button class="sidebar-foot-btn density-opt" data-density="compact" onclick="setDensity('compact')">Compact</button>
+    </div>
+    <div class="theme-row" role="group" aria-label="Color theme">
+      <button class="sidebar-foot-btn theme-opt" data-theme="light" onclick="setTheme('light')" title="Light theme">Light</button>
+      <button class="sidebar-foot-btn theme-opt" data-theme="system" onclick="setTheme('system')" title="Follow the OS light/dark setting">Auto</button>
+      <button class="sidebar-foot-btn theme-opt" data-theme="dark" onclick="setTheme('dark')" title="Dark theme">Dark</button>
+    </div>
+    <div class="sidebar-hint" id="backup-status" style="margin-top:2px"></div>
+    <div class="sidebar-hint"><kbd>Ctrl</kbd>+<kbd>K</kbd> find client &nbsp;·&nbsp; <kbd>Alt</kbd>+<kbd>1&#8211;0</kbd> / <kbd>Q</kbd><kbd>W</kbd> panels</div>
+  </div>
+</div>
+<div class="main">
+
+<!-- START OF DAY -->
+<div id="panel-startday" class="panel active">
+  <div class="panel-header">
+    <div><div class="panel-title">Start of Day</div><div class="panel-subtitle">Your morning briefing</div></div>
+    <div style="font-size:13px;color:var(--muted)" id="sd-date-label"></div>
+  </div>
+  <div id="sd-root"></div>
+  <!-- v2.6.0: the Dashboard panel is retired — its briefing lists live here now -->
+  <div id="dash-pr-banner"></div>
+  <div class="alert-section">
+    <div class="alert-section-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Missed reporting — clients flagged</div>
+    <div id="dash-missed"></div>
+  </div>
+  <div class="alert-section">
+    <div class="alert-section-title">Upcoming reports due</div>
+    <div id="dash-due"></div>
+  </div>
+  <div class="alert-section">
+    <div class="alert-section-title">Upcoming court dates</div>
+    <div id="dash-court"></div>
+  </div>
+</div>
+
+<!-- DAILY ROSTER -->
+<div id="panel-daily" class="panel">
+  <div class="panel-header">
+    <div><div class="panel-title">Today's Roster</div><div class="panel-subtitle">Work today's check-ins</div></div>
+    <div style="font-size:13px;color:var(--muted)" id="daily-date-label"></div>
+  </div>
+  <div class="daily-summary" id="daily-summary"></div>
+  <div id="daily-list"></div>
+</div>
+
+<!-- CALENDAR -->
+<div id="panel-calendar" class="panel">
+  <div class="panel-header">
+    <div class="panel-title">Reporting Calendar</div>
+  </div>
+  <div class="cal-header">
+    <div class="cal-nav">
+      <button class="btn sm" onclick="calNav(-1)" aria-label="Previous week">&#8592; Prev</button>
+      <button class="btn sm" onclick="calNav(0)">Today</button>
+      <button class="btn sm" onclick="calNav(1)" aria-label="Next week">Next &#8594;</button>
+    </div>
+    <div class="cal-title" id="cal-title"></div>
+  </div>
+  <div class="cal-grid" id="cal-grid"></div>
+  <div style="margin-top:12px;font-size:12px;color:var(--muted)">Click a client name to jump to their roster card. Red = flagged for missed reporting.</div>
+</div>
+
+<!-- CLIENT ROSTER -->
+<div id="panel-roster" class="panel">
+  <div class="panel-header">
+    <div class="panel-title">Client Roster</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span id="sync-last-label" style="font-size:12px;color:var(--muted)"></span>
+      <button class="btn" onclick="openSyncModal()">&#8646; Roster Sync</button>
+      <button class="btn primary" onclick="openClientModal()">+ Add Client</button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <input type="search" id="roster-search" placeholder="Search name, CMS ID, case number, or phone&hellip;" oninput="rosterFilter.q=this.value;renderRoster()">
+    <button class="filter-chip on" id="chip-scope" onclick="toggleScope(this)" title="Toggle between only your own caseload and every client across the team">My caseload</button>
+    <button class="filter-chip" data-sup="MIN" onclick="toggleSupFilter(this)">MIN</button>
+    <button class="filter-chip" data-sup="MED" onclick="toggleSupFilter(this)">MED</button>
+    <button class="filter-chip" data-sup="MAX" onclick="toggleSupFilter(this)">MAX</button>
+    <button class="filter-chip" id="chip-flagged" onclick="rosterFilter.flagged=!rosterFilter.flagged;this.classList.toggle('on');renderRoster()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Flagged</button>
+    <button class="filter-chip" id="chip-released" onclick="toggleReleasedView(this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Released</button>
+    <select id="mon-filter" style="display:none;padding:6px 11px;border:1px solid var(--border);border-radius:20px;font-size:12px;font-weight:600;font-family:inherit;background:var(--card);color:var(--muted-2)" onchange="rosterFilter.monitor=this.value;renderRoster()" title="Filter by assigned monitor"></select>
+    <span class="filter-count" id="roster-count"></span>
+  </div>
+  <div id="reassign-bar" style="display:none;margin-bottom:12px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:9px;padding:9px 13px;font-size:12.5px;color:var(--ink)">Reassign the <strong id="reassign-count">0</strong> shown client(s) to <select id="reassign-to" style="padding:5px 9px;border:1px solid var(--border);border-radius:7px;font-size:12px;font-family:inherit;background:var(--card);color:var(--ink)"></select> <button class="btn sm primary" onclick="reassignShown()">Reassign</button></div></div>
+  <div id="roster-list"></div>
+</div>
+
+<!-- GENERATE NOTE -->
+<div id="panel-notes" class="panel">
+  <div class="panel-header"><div class="panel-title">Generate Note</div></div>
+  <div class="card">
+    <div class="form-grid">
+      <div class="form-group"><label>Client</label><select id="note-client" onchange="onNoteClientChange()"><option value="">-- Select client --</option></select></div>
+      <div class="form-group"><label>Note type</label>
+        <select id="note-type" onchange="onNoteTypeChange()">
+          <option value="initial">Initial intake</option>
+          <option value="weekly">Weekly check-in (standard / open schedule)</option>
+          <option value="restricted">Weekly check-in (GPS restricted)</option>
+          <option value="cam">Weekly check-in (CAM)</option>
+        </select>
+      </div>
+    </div>
+    <div id="client-preview" style="display:none"></div>
+    <div id="violation-followup" style="display:none"></div>
+    <button class="btn sm" id="note-edit-contact" style="display:none;margin:0 0 12px" onclick="openQuickEditFromNote()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Update phone / address</button>
+    <!-- INITIAL -->
+    <div id="note-form-initial" class="cond-section show">
+      <div class="form-section">Visit details</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Meeting date</label><input type="date" id="i-date"></div>
+        <div class="form-group"><label>Meeting method</label><select id="i-method"><option>in-person</option><option>via phone</option></select></div>
+      </div>
+      <div class="form-section">GPS / Band check <span style="font-weight:400;font-size:12px">(skip if no GPS)</span></div>
+      <div class="form-grid">
+        <div class="form-group"><label>GPS install date</label><input type="date" id="i-install"></div>
+        <div class="form-group"><label>Band check result</label>
+          <select id="i-band"><option value="fit">Fit appropriate — could not remove, tamper pins intact</option><option value="na">N/A — no GPS</option><option value="issue">Fit issue noted — see additional notes</option></select>
+        </div>
+      </div>
+      <div class="form-section">Next steps</div>
+      <div class="form-grid three">
+        <div class="form-group"><label>Next report date</label><input type="date" id="i-next-report"></div>
+        <div class="form-group"><label>Next report method</label><select id="i-next-method"><option>via phone</option><option>in-person</option></select></div>
+        <div class="form-group"><label>Next report deadline</label><input type="text" id="i-next-time" placeholder="before 1500"></div>
+      </div>
+      <div class="form-grid full"><div class="form-group"><label>Court date &amp; location</label><input type="date" id="i-court-date"></div></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Court time &amp; room</label><input type="text" id="i-court-room" placeholder="1030 – Rm 13D"></div>
+        <div class="form-group"><label>Court appearance</label><select id="i-court-method"><option value="in person">In person</option><option value="by video">By video</option><option value="TBD">TBD</option></select></div>
+      </div>
+      <div class="form-grid full"><div class="form-group"><label>Additional notes</label><textarea id="i-notes" placeholder="Any additional information..."></textarea></div></div>
+    </div>
+    <!-- WEEKLY -->
+    <div id="note-form-weekly" class="cond-section">
+      <div class="form-section">Visit details</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Contact date</label><input type="date" id="w-date"></div>
+        <div class="form-group"><label>Method</label><select id="w-method"><option>via phone</option><option>in-person</option></select></div>
+      </div>
+      <div class="form-section">Client status</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Police contact?</label><select id="w-police"><option value="no">No</option><option value="yes">Yes — see detail below</option></select></div>
+        <div class="form-group"><label>Address changed?</label><select id="w-addr"><option value="no">No</option><option value="yes">Yes — see detail below</option></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Phone / email changed?</label><select id="w-phone"><option value="no">No</option><option value="yes">Yes — see detail below</option></select></div>
+        <div class="form-group"><label>Victim / witness contact?</label><select id="w-victim"><option value="denied">Denied</option><option value="yes">Yes — see detail below</option></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>New phone <span style="font-weight:400;text-transform:none;font-size:12px">(if changed — updates profile)</span></label><input type="text" id="w-new-phone" placeholder="leave blank if no change"></div>
+        <div class="form-group"><label>New address <span style="font-weight:400;text-transform:none;font-size:12px">(if changed — updates profile)</span></label><input type="text" id="w-new-addr" placeholder="leave blank if no change"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Police contact detail <span style="font-weight:400;text-transform:none;font-size:12px">(if yes — included in note &amp; email)</span></label><input type="text" id="w-police-detail" placeholder="leave blank if no police contact"></div>
+        <div class="form-group"><label>Victim / witness contact detail <span style="font-weight:400;text-transform:none;font-size:12px">(if yes — included in note &amp; email)</span></label><input type="text" id="w-victim-detail" placeholder="leave blank if no contact"></div>
+      </div>
+      <div class="form-section">GPS compliance <span style="font-weight:400;font-size:12px">(skip if no GPS)</span></div>
+      <div class="form-grid">
+        <div class="form-group"><label>EM review period</label><input type="text" id="w-em-period" placeholder="4/21/26–4/28/26"></div>
+        <div class="form-group"><label>GPS compliance</label><select id="w-gps"><option value="compliant">Compliant</option><option value="noncompliant">Non-compliant — see notes</option><option value="na">N/A — no GPS</option></select></div>
+      </div>
+      <div class="form-grid full"><div class="form-group"><label>Charge advisory <span style="font-weight:400;text-transform:none">(optional)</span></label><input type="text" id="w-charge" placeholder="e.g. advised to charge for 2 hours today"></div></div>
+      <div class="form-section">Next steps</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Court date</label><input type="date" id="w-court-date"></div>
+        <div class="form-group"><label>Court time &amp; room</label><input type="text" id="w-court-room" placeholder="11am – Rm 13C"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Court appearance</label><select id="w-court-method"><option>in person</option><option>by video</option><option>TBD</option></select></div>
+      </div>
+      <div class="form-grid three">
+        <div class="form-group"><label>Next report method</label><select id="w-next-method"><option>via phone</option><option>in-person</option></select></div>
+        <div class="form-group"><label>Next report date</label><input type="date" id="w-next-date"></div>
+        <div class="form-group"><label>Reporting deadline</label><input type="text" id="w-next-time" placeholder="before 1500 or at 9am"></div>
+      </div>
+      <div class="form-grid full"><div class="form-group"><label>Additional notes / scheduled events</label><textarea id="w-notes" placeholder="UDS results, appointments, work schedule..."></textarea></div></div>
+    </div>
+    <!-- RESTRICTED -->
+    <div id="note-form-restricted" class="cond-section">
+      <div class="form-section">Visit details</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Contact date</label><input type="date" id="r-date"></div>
+        <div class="form-group"><label>Method</label><select id="r-method"><option>via phone</option><option>in-person</option></select></div>
+      </div>
+      <div class="form-section">Client status</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Police contact?</label><select id="r-police"><option value="no">No</option><option value="yes">Yes — see detail below</option></select></div>
+        <div class="form-group"><label>Address changed?</label><select id="r-addr"><option value="no">No</option><option value="yes">Yes — see detail below</option></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Phone / email changed?</label><select id="r-phone"><option value="no">No</option><option value="yes">Yes — see detail below</option></select></div>
+        <div class="form-group"><label>Victim / witness contact?</label><select id="r-victim"><option value="denied">Denied</option><option value="yes">Yes — see detail below</option></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>New phone <span style="font-weight:400;text-transform:none;font-size:12px">(if changed — updates profile)</span></label><input type="text" id="r-new-phone" placeholder="leave blank if no change"></div>
+        <div class="form-group"><label>New address <span style="font-weight:400;text-transform:none;font-size:12px">(if changed — updates profile)</span></label><input type="text" id="r-new-addr" placeholder="leave blank if no change"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Police contact detail <span style="font-weight:400;text-transform:none;font-size:12px">(if yes — included in note &amp; email)</span></label><input type="text" id="r-police-detail" placeholder="leave blank if no police contact"></div>
+        <div class="form-group"><label>Victim / witness contact detail <span style="font-weight:400;text-transform:none;font-size:12px">(if yes — included in note &amp; email)</span></label><input type="text" id="r-victim-detail" placeholder="leave blank if no contact"></div>
+      </div>
+      <div class="form-section">GPS / movement review</div>
+      <div class="form-grid">
+        <div class="form-group"><label>EM review period</label><input type="text" id="r-em-period" placeholder="4/21/26–4/28/26"></div>
+        <div class="form-group"><label>GPS compliance</label><select id="r-gps"><option value="compliant">Compliant</option><option value="noncompliant">Non-compliant — see notes</option></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Total unapproved / unknown time</label><input type="text" id="r-unapp" placeholder="0 Hours 0 Minutes"></div>
+        <div class="form-group"><label>Charge advisory <span style="font-weight:400;text-transform:none">(optional)</span></label><input type="text" id="r-charge" placeholder="advised to charge for 2 hours today"></div>
+      </div>
+      <div class="form-section">Next steps</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Court date</label><input type="date" id="r-court-date"></div>
+        <div class="form-group"><label>Court time &amp; room</label><input type="text" id="r-court-room" placeholder="11am – Rm 13C"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Court appearance</label><select id="r-court-method"><option>in person</option><option>by video</option><option>TBD</option></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Next report date</label><input type="date" id="r-next-date"></div>
+        <div class="form-group"><label>Next report method / time</label><input type="text" id="r-next-info" placeholder="in-person at 9am"></div>
+      </div>
+      <div class="form-grid full"><div class="form-group"><label>Scheduled events / additional notes</label><textarea id="r-notes" placeholder="Work schedule, approved absences, special circumstances..."></textarea></div></div>
+    </div>
+    <!-- CAM -->
+    <div id="note-form-cam" class="cond-section">
+      <div class="form-section">Visit details</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Contact date</label><input type="date" id="s-date"></div>
+        <div class="form-group"><label>Method</label><select id="s-method"><option>via phone</option><option>in-person</option></select></div>
+      </div>
+      <div class="form-section">Client status</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Police contact?</label><select id="s-police"><option value="no">No</option><option value="yes">Yes — see detail below</option></select></div>
+        <div class="form-group"><label>Address changed?</label><select id="s-addr"><option value="no">No</option><option value="yes">Yes — see detail below</option></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Phone / email changed?</label><select id="s-phone"><option value="no">No</option><option value="yes">Yes — see detail below</option></select></div>
+        <div class="form-group"><label>Victim / witness contact?</label><select id="s-victim"><option value="denied">Denied</option><option value="yes">Yes — see detail below</option></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>New phone <span style="font-weight:400;text-transform:none;font-size:12px">(if changed — updates profile)</span></label><input type="text" id="s-new-phone" placeholder="leave blank if no change"></div>
+        <div class="form-group"><label>New address <span style="font-weight:400;text-transform:none;font-size:12px">(if changed — updates profile)</span></label><input type="text" id="s-new-addr" placeholder="leave blank if no change"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Police contact detail <span style="font-weight:400;text-transform:none;font-size:12px">(if yes — included in note &amp; email)</span></label><input type="text" id="s-police-detail" placeholder="leave blank if no police contact"></div>
+        <div class="form-group"><label>Victim / witness contact detail <span style="font-weight:400;text-transform:none;font-size:12px">(if yes — included in note &amp; email)</span></label><input type="text" id="s-victim-detail" placeholder="leave blank if no contact"></div>
+      </div>
+      <div class="form-section">CAM review</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Download period</label><input type="text" id="s-dl-period" placeholder="4/21/26–4/28/26"></div>
+        <div class="form-group"><label>Download result</label><select id="s-dl-result"><option value="clear">No alerts</option><option value="alert">Alert(s) noted — see below</option></select></div>
+      </div>
+      <div class="form-grid full"><div class="form-group"><label>Alert details <span style="font-weight:400;text-transform:none">(if any)</span></label><input type="text" id="s-alert-detail" placeholder="Leave blank if no alerts"></div></div>
+      <div class="form-grid">
+        <div class="form-group"><label>GPS review period <span style="font-weight:400;text-transform:none">(if also GPS)</span></label><input type="text" id="s-gps-period" placeholder="Leave blank if N/A"></div>
+        <div class="form-group"><label>GPS compliance</label><select id="s-gps"><option value="compliant">Compliant</option><option value="noncompliant">Non-compliant — see notes</option><option value="na">N/A</option></select></div>
+      </div>
+      <div class="form-section">Next steps</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Court date</label><input type="date" id="s-court-date"></div>
+        <div class="form-group"><label>Court time &amp; room</label><input type="text" id="s-court-room" placeholder="11am – Rm 13C"></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Court appearance</label><select id="s-court-method"><option>in person</option><option>by video</option><option>TBD</option></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Next report date</label><input type="date" id="s-next-date"></div>
+        <div class="form-group"><label>Next report method / time</label><input type="text" id="s-next-info" placeholder="via phone before 1500"></div>
+      </div>
+      <div class="form-grid full"><div class="form-group"><label>Additional notes</label><textarea id="s-notes" placeholder="Scheduled events, special circumstances..."></textarea></div></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn primary" onclick="generateNote()">Generate note</button>
+      <button class="btn" onclick="clearNoteForm()">Clear form</button>
+    </div>
+    <div id="note-output" style="display:none">
+      <div class="note-output-header">
+        <div class="note-output-label">CMS-ready note</div>
+        <button class="btn sm copy" onclick="copyNote(this)">Copy to clipboard</button>
+      </div>
+      <div id="note-placeholder-warn" style="display:none;background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:8px;padding:9px 13px;font-size:12px;color:var(--amber-ink);margin-bottom:8px"></div>
+      <div class="note-output-box" id="note-text"></div>
+      <div id="log-reported-bar" style="display:none;margin-top:12px;background:var(--green-soft);border:1.5px solid var(--green-border);border-radius:8px;padding:12px 15px">
+        <div style="font-size:13px;color:var(--green-ink);margin-bottom:10px"><strong><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Note generated for initial meeting.</strong> Before logging this client as reported, confirm in CMS:</div>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px">
+          <label class="clause"><input type="checkbox" id="log-chk-em" onchange="updateLogReportedGate()"> EM &amp; PTSM placements activated in CMS</label>
+          <label class="clause"><input type="checkbox" id="log-chk-caseworker" onchange="updateLogReportedGate()"> Assigned yourself as case worker on both placements</label>
+          <label class="clause"><input type="checkbox" id="log-chk-packet" onchange="updateLogReportedGate()"> Uploaded initial meeting packet (client acknowledgment) to CMS</label>
+          <label class="clause" id="log-chk-uds-row" style="display:none;background:var(--amber-soft);border:1px solid var(--amber-strong);border-radius:6px;padding:6px 9px;margin:2px 0"><input type="checkbox" id="log-chk-uds" onchange="updateLogReportedGate()"> <strong>Collected urine drug screen</strong> &mdash; this client requires a UDS at every report, starting now</label>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px">
+          <div id="log-reported-gate-msg" style="font-size:12px;color:var(--amber-ink)">Check all three above to enable</div>
+          <button class="btn primary" id="btn-log-reported" style="background:var(--green);border-color:var(--green);white-space:nowrap" onclick="logClientAsReported()" disabled>Log as Reported</button>
+        </div>
+      </div>
+      <div id="contact-update-output" style="display:none;margin-top:14px">
+        <div class="note-output-header"><div class="note-output-label">Reported-change notification email</div><button class="btn sm copy" onclick="copyContactEmail(this)">Copy email</button></div>
+        <div style="font-size:12px;color:var(--muted);margin:4px 0 6px">Subject: <span id="cu-subject"></span></div>
+        <textarea id="cu-email-text" style="width:100%;min-height:150px;padding:10px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-family:inherit;line-height:1.5;resize:vertical;box-sizing:border-box"></textarea>
+        <button class="btn" style="margin-top:8px" onclick="openContactEmailOutlook()">Open in Outlook</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MINIMUM CLIENTS (panel id keeps its historical phone-roster name) -->
+<div id="panel-phone-roster" class="panel">
+  <div class="panel-header">
+    <div class="panel-title" id="phone-roster-panel-title">Minimum Clients</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span style="font-size:12px;color:var(--muted)" id="phone-roster-role-label"></span>
+    </div>
+  </div>
+  <div id="phone-roster-desc" style="background:var(--green-soft);border:1px solid var(--green-border);border-radius:9px;padding:11px 15px;margin-bottom:14px;font-size:12px;color:var(--green-ink)"></div>
+  <div class="toolbar">
+    <input type="search" id="phone-roster-search" placeholder="Search name, CMS ID, case number, or phone&hellip;" oninput="renderPhoneRoster()">
+    <span class="filter-count" id="phone-roster-count"></span>
+  </div>
+  <div id="phone-roster-list"></div>
+</div>
+
+<!-- ALERT PROCESSING -->
+<div id="panel-alerts" class="panel">
+  <div class="panel-header">
+    <div class="panel-title">Alert Processing</div>
+    <button class="btn primary" onclick="openAlertModal()">+ Log Alert</button>
+  </div>
+
+  <!-- Outputs for selected alert -->
+  <div class="card" id="alert-outputs" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <div style="font-size:13px;font-weight:600;color:var(--ink)" id="alert-outputs-title">Outputs</div>
+      <button class="btn sm" onclick="document.getElementById('alert-outputs').style.display='none'">Close</button>
+    </div>
+    <div class="output-pair">
+      <div>
+        <div class="note-output-header" style="margin-top:8px"><div class="note-output-label">Action report narrative — paste into CMS</div><button class="btn sm copy" onclick="copyAlertNarrative(this)">Copy narrative</button></div>
+        <div style="display:flex;gap:8px;align-items:center;margin:6px 0">
+          <label style="font-size:12px;color:var(--muted);white-space:nowrap">Report author</label>
+          <input type="text" id="alert-author" placeholder="Your name (saved for next time)" style="flex:1;padding:5px 9px;border:1.5px solid var(--border);border-radius:6px;font-size:12px;font-family:inherit" oninput="saveAuthorName(this.value);refreshNarrativeHeader()">
+        </div>
+        <div id="alert-cms-header" style="font-size:12px;color:var(--muted);margin-bottom:4px"></div>
+        <textarea id="alert-narrative-text" oninput="markNarrativeEdited()" style="width:100%;min-height:190px;padding:10px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-family:inherit;line-height:1.5;resize:vertical;box-sizing:border-box"></textarea>
+        <div style="display:flex;gap:8px;margin-top:6px"><button class="btn sm" onclick="redraftNarrative(this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Re-draft from fields</button><span id="alert-narr-status" style="font-size:12px;color:var(--muted);align-self:center"></span></div>
+      </div>
+      <div>
+        <div class="note-output-header" style="margin-top:8px"><div class="note-output-label">Court notification email</div><button class="btn sm copy" onclick="copyAlertOutput('alert-email-text',this)">Copy text</button></div>
+        <div class="note-output-box" id="alert-email-text" style="margin-top:6px;max-height:230px"></div>
+        <div style="background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:7px;padding:7px 11px;font-size:12px;color:var(--amber-ink);margin-top:8px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> Before sending: attach the action report PDF exported from CMS and the alert screenshot.</div>
+        <button class="btn primary" id="alert-email-launch" style="width:100%;margin-top:8px">Open email in Outlook</button>
+        <button class="btn" id="alert-mark-court" style="width:100%;margin-top:6px;display:none"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Mark court notified (after sending)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert filters -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+      <div style="font-size:13px;font-weight:600;color:var(--ink)">Filter alerts</div>
+    </div>
+    <div class="toolbar" style="margin-bottom:0">
+      <input type="month" id="alert-month" style="padding:8px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-family:inherit" onchange="renderAlerts()">
+      <select id="alert-filter-client" style="padding:8px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-family:inherit;min-width:180px" onchange="renderAlerts()"><option value="">All clients</option></select>
+      <button class="filter-chip" id="chip-open-alerts" onclick="alertFilter.openOnly=!alertFilter.openOnly;this.classList.toggle('on');renderAlerts()">Needs action</button>
+      <span class="filter-count" id="alert-count"></span>
+    </div>
+  </div>
+
+  <div id="alert-list"></div>
+</div>
+
+<!-- PROGRESS REPORTS -->
+<div id="panel-progress" class="panel">
+  <div class="panel-header">
+    <div class="panel-title">Progress Reports</div>
+    <div style="font-size:12px;color:var(--muted)">Placement Summary — paste into CMS</div>
+  </div>
+
+  <div class="card">
+    <div class="form-grid three">
+      <div class="form-group"><label>Client</label>
+        <select id="pr-client" onchange="onPrClientChange()"><option value="">-- Select client --</option></select>
+      </div>
+      <div class="form-group"><label>Reporting period</label><input type="month" id="pr-month" onchange="onPrFieldChange();renderPrChecklist();prAutoSuggestViolations()"></div>
+      <div class="form-group"><label>Compliance status</label>
+        <select id="pr-status" onchange="onPrStatusChange()">
+          <option value="compliant">Compliant</option>
+          <option value="moderate">Moderately compliant</option>
+          <option value="noncompliant">Non-compliant</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Honorific</label><select id="pr-honorific" onchange="onPrFieldChange()"><option value="Mr.">Mr.</option><option value="Ms.">Ms.</option><option value="">none</option></select></div>
+      <div class="form-group"><label>Program entry date</label><input type="date" id="pr-entry" onchange="onPrFieldChange()" oninput="onPrFieldChange()"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Program fees</label>
+        <select id="pr-fees" onchange="onPrFieldChange()">
+          <option value="none">Not required to pay program fees</option>
+          <option value="current">Current on program fees</option>
+          <option value="behind">Behind on program fees</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Contact phone</label><input type="text" id="pr-phone" value="" oninput="onPrFieldChange()"></div>
+    </div>
+    <div class="form-grid full" id="pr-details-wrap" style="display:none">
+      <div class="form-group"><label>Specifics <span style="font-weight:400;text-transform:none;font-size:12px">(what makes them non/moderately compliant — prefilled from this month's logged alerts; edit freely)</span></label><textarea id="pr-details" style="min-height:60px" placeholder="e.g. generated Dead Battery alerts on 05/09, 05/16, and 05/28, due to failure to properly charge the device" oninput="onPrFieldChange()"></textarea>
+      <div style="display:flex;gap:8px;margin-top:6px"><button class="btn sm" onclick="prefillPrDetails(this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Prefill from alerts</button><span id="pr-prefill-status" style="font-size:12px;color:var(--muted);align-self:center"></span></div></div>
+    </div>
+    <div style="margin-top:4px"><button class="btn" onclick="clearPrForm()">Clear form</button></div>
+  </div>
+
+  <div class="card" id="pr-output-card" style="display:none">
+    <div class="note-output-header"><div class="note-output-label">Placement Summary</div><button class="btn sm copy" onclick="copyPrSummary(this)">Copy summary</button></div>
+    <textarea id="pr-summary-text" oninput="markPrEdited()" style="width:100%;min-height:150px;padding:10px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-family:inherit;line-height:1.5;resize:vertical;box-sizing:border-box;margin-top:6px"></textarea>
+    <div style="display:flex;gap:8px;margin-top:6px"><button class="btn sm" onclick="redraftPrSummary(this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg> Re-draft from fields</button><span id="pr-summary-status" style="font-size:12px;color:var(--muted);align-self:center"></span></div>
+  </div>
+
+  <div class="card" id="pr-checklist-card" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div style="font-size:13px;font-weight:600;color:var(--ink)" id="pr-check-title">Monthly checklist</div>
+      <div style="font-size:12px;color:var(--muted)" id="pr-check-count"></div>
+    </div>
+    <div id="pr-check-list"></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Click a name to load them into the form above. Copying a summary marks the client done automatically; use the chip to toggle by hand.</div>
+  </div>
+
+</div>
+
+<!-- FAILURE TO REPORT -->
+<div id="panel-ftr" class="panel">
+  <div class="panel-header">
+    <div class="panel-title">Failure to Report</div>
+    <div style="font-size:12px;color:var(--muted)">This week's failures to report (Mon&ndash;Fri) &middot; one consolidated court notification</div>
+  </div>
+
+  <div style="background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:9px;padding:11px 15px;margin-bottom:14px;font-size:12px;color:var(--ink)">
+    <strong style="color:var(--accent)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg> Weekly rhythm:</strong> &nbsp;
+    This week's failures to report accumulate in the list below as the week runs (Mon&ndash;Fri). &nbsp;·&nbsp;
+    As each client reports (here, on Today's Roster, or by generating a weekly note) they move down to "Reported this week." &nbsp;·&nbsp;
+    Anyone still missing gets a "Needs action report" box — auto-checked once they hit 2+ missed weeks, but always yours to toggle. &nbsp;·&nbsp;
+    <strong>On Friday, send the one consolidated court notification at the bottom</strong> — Start of Day will remind you.
+  </div>
+
+  <div class="card">
+    <div class="toolbar" style="margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <button class="btn sm" onclick="ftrNav(-1)" aria-label="Previous week">&#8592; Prev</button>
+      <button class="btn sm" onclick="ftrNav(0)">This week</button>
+      <button class="btn sm" onclick="ftrNav(1)" aria-label="Next week">Next &#8594;</button>
+      <input type="date" id="ftr-week" onchange="renderFtr()" title="Jump to a specific week" style="padding:8px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-family:inherit">
+      <span id="ftr-week-label" style="font-size:12px;color:var(--muted);align-self:center"></span>
+    </div>
+    <div id="ftr-summary" class="daily-summary-stats"></div>
+  </div>
+
+  <div class="alert-section-title">Still need to report</div>
+  <div id="ftr-missing-list"></div>
+
+  <details style="margin:16px 0">
+    <summary style="cursor:pointer;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:4px 0;list-style:none">&#9656; Reported this week (<span id="ftr-reported-count">0</span>)</summary>
+    <div id="ftr-reported-list" style="margin-top:8px"></div>
+  </details>
+
+  <div class="card" style="margin-top:6px">
+    <div class="note-output-header" style="margin-top:0"><div class="note-output-label">Court notification email</div><button class="btn sm copy" onclick="copyFtrEmail(this)">Copy email</button></div>
+    <div style="font-size:12px;color:var(--muted);margin:4px 0 3px">To: <span id="ftr-court-to" style="word-break:break-all"></span></div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Subject: <span id="ftr-subject"></span></div>
+    <textarea id="ftr-email-text" style="width:100%;min-height:160px;padding:10px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-family:inherit;line-height:1.5;resize:vertical;box-sizing:border-box"></textarea>
+    <button class="btn primary" id="ftr-email-launch" style="width:100%;margin-top:10px">Open court email in Outlook</button>
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">Lists everyone who hasn't reported this week, in two groups — this week's misses, then anyone missing 2+ weeks. Attach each flagged (2+ week) client's action-report PDF before sending. No signature is added here — Outlook will apply yours automatically.</div>
+  </div>
+</div>
+
+<!-- IM: MEETING ROSTER -->
+<div id="panel-im-roster" class="panel">
+  <div class="panel-header">
+    <div class="panel-title">End of Day</div>
+    <button class="btn sm" onclick="openAssignModal()">+ Manual initial entry (fallback)</button>
+  </div>
+  <!-- v2.8.1: before-you-leave check — today's scheduled reports with no mark yet -->
+  <div id="endday-check"></div>
+
+  <div class="form-section" style="margin-top:24px">Initial meetings — today</div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Intakes flow in from <strong>Start of Day → Start intake</strong>; generating the initial note and clicking <strong>Log as Reported</strong> marks them here. Failed entries carry your contact attempts into the supervisor email below.</div>
+  <div id="im-roster-list"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:8px">
+    <button class="btn danger sm" onclick="clearIMRoster()">Clear reported / released</button>
+  </div>
+
+  <div class="form-section" style="margin-top:26px">Initial-meetings email &amp; PDFs</div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:12px"><strong>1</strong> — Download the form PDFs (failed clients get sheets marked FTR) &nbsp;·&nbsp; <strong>2</strong> — open the team email and attach them &nbsp;·&nbsp; <strong>3</strong> — if anyone failed to report, send the supervisor email (no attachment needed).</div>
+
+  <!-- Step 1: PDFs -->
+  <div class="card">
+    <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px">Step 1 &mdash; Download form PDFs <span style="font-weight:400;color:var(--muted);font-size:12px">(all clients — attach these to team email)</span></div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Generates one PDF per client. Reported clients show contact info in the notes; failed-to-report clients are marked FTR with your contact attempts written into the notes section. All save to your Downloads folder. Then attach them to the team email in Step 2.</div>
+    <div class="pdf-ready" id="pdf-ready">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="pdf-filename">PDFs downloaded</span>
+    </div>
+    <button class="btn primary" onclick="downloadPDFs()" id="btn-pdf" style="width:100%">Download PDFs</button>
+  </div>
+
+  <!-- Step 2: Team email -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div style="font-size:13px;font-weight:600;color:var(--ink)">Step 2 &mdash; Team email <span style="font-weight:400;color:var(--muted);font-size:12px">(clients who reported — attach PDFs from Step 1)</span></div>
+      <button class="btn sm" onclick="copyEmail('team',this)">Copy text</button>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Sends to all 11 team recipients. Download PDFs first (Step 1), then attach them after opening this email.</div>
+    <div class="email-box" id="email-body-team"></div>
+    <button class="btn primary" onclick="launchEmail('team')" id="btn-email-team" style="width:100%;margin-top:10px">Open team email in Outlook</button>
+  </div>
+
+  <!-- Step 3: Supervisor email (only when failures exist) -->
+  <div class="card" id="supervisor-email-block" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div style="font-size:13px;font-weight:600;color:var(--ink)">Step 3 &mdash; Supervisor email <span style="font-weight:400;color:var(--muted);font-size:12px">(failed-to-report details)</span></div>
+      <button class="btn sm" onclick="copyEmail('sup',this)">Copy text</button>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Sends only to <span class="agency-em-referral">the EM referral inbox</span> with full contact-attempt notes. No PDF attachment needed.</div>
+    <div class="email-box" id="email-body-sup"></div>
+    <button class="btn" onclick="launchEmail('sup')" style="width:100%;margin-top:10px">Open supervisor email in Outlook</button>
+  </div>
+</div>
+
+<!-- ASSIGN CLIENT MODAL -->
+<div id="assign-modal" class="modal-overlay">
+  <div class="modal" style="width:480px" role="dialog" aria-modal="true" aria-labelledby="assign-modal-title">
+    <div class="modal-title" id="assign-modal-title">Add Assigned Client</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:14px">Enter clients assigned today. They will appear as "Failed to report" until you generate an initial note for them.</div>
+    <div class="form-grid">
+      <div class="form-group"><label>First name</label><input type="text" id="a-fn" placeholder="First"></div>
+      <div class="form-group"><label>Last name</label><input type="text" id="a-ln" placeholder="Last"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>OHI ID #</label><input type="text" id="a-refId" placeholder="OHI ID"></div>
+      <div class="form-group"><label>Case number</label><input type="text" id="a-case" placeholder="2026CRB000000"></div>
+    </div>
+    <div class="form-grid three">
+      <div class="form-group"><label>Supervision monitor</label><select id="a-monitor"></select></div>
+      <div class="form-group"><label>Pretrial officer</label><input type="text" id="a-officer" placeholder="Name"></div>
+      <div class="form-group"><label>Judge</label><input type="text" id="a-judge" placeholder="Name"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Supervision level</label>
+        <select id="a-suplvl">
+          <option value="MIN">MIN PTS</option>
+          <option value="MED">MED PTS</option>
+          <option value="MAX">MAX PTS</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Install date <span style="color:var(--red-strong)">*</span> <span style="font-weight:400;text-transform:none;font-size:12px">(program start)</span></label><input type="date" id="a-date" required></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Urine drug screens</label><select id="a-uds"><option value="">Not required</option><option value="1">Required &mdash; UDS at every report</option></select></div>
+    </div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label>Failure / contact notes <span style="font-weight:400;text-transform:none;font-size:12px">(optional — fill in if they fail to report)</span></label>
+      <textarea id="a-notes" placeholder="e.g. No answer x3 attempts, left voicemail..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="dismissModalById('assign-modal')">Cancel</button>
+      <button class="btn primary" onclick="saveAssignedClient()">Add to roster</button>
+    </div>
+  </div>
+</div>
+
+<!-- FRONT DESK CHECK-IN (v1.9 · v2.7.0: phone/in-person, notes, history) -->
+<div id="panel-frontdesk" class="panel">
+  <div class="panel-header"><div class="panel-title">Front Desk</div><button class="btn sm" onclick="fdPoll(true);fdLogRefresh(true)">Refresh</button></div>
+  <div style="background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:9px;padding:13px 16px;margin-bottom:16px;font-size:12px;color:var(--ink)">
+    When a client reports — at the window or on the phone — find them below and click <strong>In person</strong> or <strong>By phone</strong>. If they mention anything (an issue, a question), type it in the note box first so it travels with the check-in. In-person check-ins show on <em>everyone's</em> screen; the client's own monitor clicks <strong>Got it</strong> and the entry flips to <strong>&#10003; Seen</strong>, so you know whether to walk back. Clients with no assigned monitor alert the whole team &mdash; first to click <strong>Got it</strong> takes them.
+  </div>
+  <div id="fd-conn-warn" style="display:none;background:var(--amber-soft);border:1px solid var(--amber-border);border-radius:9px;padding:11px 15px;margin-bottom:14px;font-size:12.5px;color:var(--amber-ink)"></div>
+  <div id="fd-expected" style="max-width:680px;margin-bottom:14px"></div>
+  <div class="form-section">Check a client in</div>
+  <input type="text" id="fd-search" placeholder="Type a name, CMS ID, case number, or phone&hellip;" autocomplete="off" oninput="fdRenderSearch()" style="width:100%;max-width:520px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13.5px;margin-bottom:8px">
+  <div id="fd-search-results" style="max-width:680px"></div>
+  <div class="form-section" style="margin-top:22px">Today's front-desk log</div>
+  <div id="fd-log" style="max-width:680px"></div>
+  <div class="form-section" style="margin-top:22px">Check-in history</div>
+  <div id="fd-history" style="max-width:680px"></div>
+</div>
+
+<!-- TEAM SYNC -->
+<div id="panel-teamsync" class="panel">
+  <div class="panel-header"><div class="panel-title">Team Sync</div><button class="btn sm" onclick="tsManualCheck()">Refresh</button></div>
+  <div style="background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:9px;padding:13px 16px;margin-bottom:16px;font-size:12px;color:var(--ink)">
+    One folder on the networked drive connects the team. The supervisor publishes a <strong>broadcast</strong> (message, daily assignments, pushed clients, update notices); each monitor's app sends back a <strong>snapshot</strong> (caseload stats and flagged clients). Nothing is added to your roster without clicking <strong>Apply</strong>.
+  </div>
+  <div id="ts-root"></div>
+</div>
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- STAFF PAGE MODAL (v2.9.0) — anyone → every screen, rides pages.json on the shared folder -->
+<div id="pg-modal" class="modal-overlay">
+  <div class="modal" style="width:560px" role="dialog" aria-modal="true" aria-labelledby="pg-modal-title">
+    <div class="modal-title" id="pg-modal-title">&#128227; Page the team</div>
+    <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Puts a banner (with a chime) on every open Pretrial Monitor screen &mdash; reception, monitors, and supervisor alike &mdash; within about 25 seconds.</div>
+    <div id="pg-presets" style="margin-bottom:8px"></div>
+    <div class="form-group" style="margin-bottom:10px">
+      <textarea id="pg-text" rows="2" maxlength="200" placeholder="e.g. Front desk &mdash; stepping away for a break, can someone cover?" style="width:100%;box-sizing:border-box" onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();pgSendFromUI();}"></textarea>
+    </div>
+    <div id="pg-status" style="font-size:12px;color:var(--muted)"></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="pgCloseModal()">Cancel</button>
+      <button class="btn primary" id="pg-send-btn" onclick="pgSendFromUI()">Send page</button>
+    </div>
+    <div id="pg-log" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<!-- CLIENT MODAL -->
+<div id="client-modal" class="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-title" id="modal-title">Add Client</div>
+    <div id="m-owner-banner" style="display:none;margin:-4px 0 12px;padding:8px 11px;border-radius:6px;font-size:12px;font-weight:600;background:var(--amber-soft);color:var(--amber-ink);border:1px solid var(--amber-border)"></div>
+    <div class="req-legend"><span class="req-star">*</span> required</div>
+    <div class="modal-scroll">
+    <details style="margin:0 0 12px;background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:9px;padding:9px 12px">
+      <summary style="cursor:pointer;font-size:12.5px;color:var(--accent-ink);font-weight:650;list-style:none">&#9889; Paste from CMS — fills the form for you</summary>
+      <div style="margin-top:8px">
+        <textarea id="m-paste" style="width:100%;min-height:60px;padding:8px 11px;border:1px solid var(--border);border-radius:8px;font-size:12px;font-family:inherit;background:var(--card);color:var(--ink);box-sizing:border-box" placeholder="Paste the &quot;Copy for PTM&quot; bookmarklet payload (PTM1:&hellip;) or the copied client screen text."></textarea>
+        <button type="button" class="btn sm" style="margin-top:6px" onclick="cmsPasteFill()">Fill from paste</button>
+      </div>
+    </details>
+    <div class="form-section">Name &amp; demographics</div>
+    <div class="form-grid three">
+      <div class="form-group"><label>Honorific</label><select id="m-hon"><option>Mr.</option><option>Ms.</option><option>Mx.</option></select></div>
+      <div class="form-group"><label>First name <span class="req-star">*</span></label><input type="text" id="m-first" oninput="clearFieldInvalid(this.id)"></div>
+      <div class="form-group"><label>Last name <span class="req-star">*</span></label><input type="text" id="m-last" oninput="clearFieldInvalid(this.id)"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Pronouns</label><select id="m-gender"><option value="M">He / Him</option><option value="F">She / Her</option><option value="T">They / Them</option></select></div>
+      <div class="form-group"><label>Supervision level</label><select id="m-sup" onchange="intakeSupChanged()"><option value="MIN">MIN PTS</option><option value="MED">MED PTS</option><option value="MAX">MAX PTS</option></select></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>CMS ID <span style="font-weight:400;text-transform:none;font-size:12px">(client management system)</span></label><input type="text" id="m-cms" placeholder="e.g. 162757"></div>
+      <div class="form-group"><label>Case number</label><input type="text" id="m-case" placeholder="e.g. 2026CRB000000"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Install date <span style="font-weight:400;text-transform:none;font-size:12px">(program start — drives progress reports)</span></label><input type="date" id="m-install-date"></div>
+    </div>
+    <div class="form-section">Electronic monitoring</div>
+    <div class="form-grid">
+      <div class="form-group"><label>EM type</label>
+        <select id="m-em">
+          <option value="GPS_OPEN">GPS — Open Schedule</option>
+          <option value="GPS_RESTRICT">GPS — Restricted to Home</option>
+          <option value="CAM">CAM only</option>
+          <option value="GPS_CAM">GPS + CAM</option>
+          <option value="NONE">No EM</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Exclusion zone(s)</label><input type="text" id="m-excl" placeholder=""></div>
+    </div>
+    <div class="form-grid full">
+      <div class="form-group"><label>Additional conditions <span style="font-weight:400;text-transform:none;font-size:12px">(bond mods, named persons, special restrictions only)</span></label><input type="text" id="m-conditions" placeholder="e.g. BOND MOD TO $5K 10% W/ or NO CONTACT W/ JOHN DOE"></div>
+    </div>
+    <div class="form-section">Contact &amp; location</div>
+    <div class="form-grid full"><div class="form-group"><label>Current address</label><input type="text" id="m-address"></div></div>
+    <div class="form-grid">
+      <div class="form-group"><label>Primary phone</label><input type="text" id="m-phone"></div>
+      <div class="form-group intake-hide"><label>Employment</label><input type="text" id="m-employment" placeholder="Employer / address (optional)"></div>
+    </div>
+    <div class="form-section">Reporting &amp; case info</div>
+    <div class="form-grid intake-hide">
+      <div class="form-group"><label>Report due date <span style="font-weight:400;text-transform:none;font-size:12px">(calendar &amp; auto-flag)</span></label><input type="date" id="m-report-due" onchange="updateNextReportText()"></div>
+      <div class="form-group"><label>Report time <span style="font-weight:400;text-transform:none;font-size:12px">(in-person — leave blank for call-ins)</span></label><input type="time" id="m-report-time" step="900" min="07:00" max="18:00"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Court date</label><input type="date" id="m-court-date" onchange="updateCourtText()"></div>
+      <div class="form-group"><label>Court time &amp; room <span style="font-weight:400;text-transform:none;font-size:12px">(e.g. 1030 – Rm 13D)</span></label><input type="text" id="m-court-room" placeholder="1030 – Rm 13D" onchange="updateCourtText()"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Court appearance</label><select id="m-court-method" onchange="updateCourtText()"><option value="in person">In person</option><option value="by video">By video</option><option value="TBD">TBD</option></select></div>
+      <div class="form-group intake-hide"><label>No contact order</label><input type="text" id="m-nocontact" placeholder="Alleged victim / witness names"></div>
+    </div>
+    <div class="form-grid intake-hide">
+      <div class="form-group"><label>Urine drug screens <span style="font-weight:400;text-transform:none;font-size:12px">(flags every check-in as a UDS reminder)</span></label><select id="m-uds"><option value="">Not required</option><option value="1">Required &mdash; UDS at every report</option></select></div>
+    </div>
+    <div class="form-grid three">
+      <div class="form-group intake-hide"><label>Supervision monitor <span style="font-weight:400;text-transform:none;font-size:12px">(MIN auto-assigns the phone caseload owner)</span></label><select id="m-monitor"></select></div>
+      <div class="form-group"><label>Pretrial officer</label><input type="text" id="m-officer" placeholder="Name / initials"></div>
+      <div class="form-group"><label>Judge</label><input type="text" id="m-judge" placeholder="Name"></div>
+    </div>
+    <div id="intake-extra" style="display:none">
+      <div class="form-section">Intake scheduling</div>
+      <div style="font-size:12px;color:var(--muted);margin:2px 0 8px">Report schedule, drug-screen requirement and monitor are set when the initial is completed.</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Intake date</label><input type="date" id="in-date"></div>
+        <div class="form-group"><label>Conducted by</label><select id="in-conductor"></select></div>
+      </div>
+      <div class="intake-phone-roster-badge" id="intake-phone-roster-badge" style="display:none"></div>
+    </div>
+    <div id="log-report-section" style="display:none">
+      <div class="log-report-box">
+        <div class="log-report-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Log a report <span id="lr-method-badge"></span></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Meeting type</label>
+            <select id="lr-type">
+              <option value="via phone">Via phone</option>
+              <option value="in-person">In-person</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Meeting date</label>
+            <input type="date" id="lr-date">
+          </div>
+        </div>
+        <div class="form-grid full">
+          <div class="form-group">
+            <label>Next due date <span style="font-weight:400;text-transform:none;font-size:12px">(auto-set +7 days, adjust if needed)</span></label>
+            <input type="date" id="lr-next-due">
+          </div>
+        </div>
+        <button class="btn success" style="width:100%" onclick="logReport()">Save &amp; advance schedule</button>
+      </div>
+    </div>
+    </div><!-- /.modal-scroll -->
+    <div class="modal-footer">
+      <button class="btn" onclick="dismissModalById('client-modal')">Cancel</button>
+      <button class="btn primary" onclick="saveClient()">Save client</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK EDIT MODAL -->
+<div id="quick-edit-modal" class="modal-overlay">
+  <div class="modal" style="width:520px" role="dialog" aria-modal="true" aria-labelledby="qe-title">
+    <div class="modal-title" id="qe-title">Quick edit</div>
+    <div style="font-size:12px;color:var(--muted);margin:-10px 0 14px">Fast updates for the things that change most. For name, supervision level, EM, conditions, or staff assignments, use full <strong>Edit</strong>.</div>
+    <div class="form-section">Contact &amp; location</div>
+    <div class="form-grid full"><div class="form-group"><label>Current address</label><input type="text" id="qe-address"></div></div>
+    <div class="form-grid full"><div class="form-group"><label>Primary phone</label><input type="text" id="qe-phone"></div></div>
+    <div class="form-section">Reschedule next report</div>
+    <div class="form-grid">
+      <div class="form-group"><label>Next report date</label><input type="date" id="qe-report-due"></div>
+      <div class="form-group"><label>Report time <span style="font-weight:400;text-transform:none;font-size:12px">(in-person — blank for call-ins)</span></label><input type="time" id="qe-report-time" step="900" min="07:00" max="18:00"></div>
+    </div>
+    <div class="form-section">Court</div>
+    <div class="form-grid">
+      <div class="form-group"><label>Court date</label><input type="date" id="qe-court-date"></div>
+      <div class="form-group"><label>Court time &amp; room <span style="font-weight:400;text-transform:none;font-size:12px">(e.g. 1030 – Rm 13D)</span></label><input type="text" id="qe-court-room" placeholder="1030 – Rm 13D"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Court appearance</label><select id="qe-court-method"><option value="in person">In person</option><option value="by video">By video</option><option value="TBD">TBD</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="dismissModalById('quick-edit-modal')">Cancel</button>
+      <button class="btn primary" onclick="saveQuickEdit()">Save changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- CMS ROSTER SYNC MODAL -->
+<div id="sync-modal" class="modal-overlay">
+  <div class="modal" style="width:780px" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="modal-title" id="sync-modal-title">CMS Roster Sync</div>
+    <div id="sync-step-input">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Load the <strong>RosterInHouseActiveNonResidential</strong> export from CMS. The app compares it against your caseload here and flags anything that doesn't match. Nothing changes until you approve it.</div>
+      <div class="sync-drop" id="sync-drop" onclick="document.getElementById('sync-file').click()">
+        <strong>Drop the CMS .xlsx export here</strong><br>or click to choose the file (.xlsx or .csv)
+      </div>
+      <input type="file" id="sync-file" accept=".xlsx,.csv" style="display:none" onchange="syncFilePicked(event)">
+      <div class="form-section">Or paste rows</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Open the export in Excel, select all rows including the header row, copy, and paste below.</div>
+      <textarea id="sync-paste" style="width:100%;min-height:110px;padding:10px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:12px;font-family:ui-monospace,Consolas,monospace;box-sizing:border-box" placeholder="Paste roster rows here..."></textarea>
+      <button class="btn primary" style="margin-top:8px" onclick="syncParsePaste()">Parse pasted rows</button>
+    </div>
+    <div id="sync-step-results" style="display:none">
+      <div class="form-section" style="padding-top:0;border-top:none;margin-top:0">Whose caseload? <span style="font-weight:400;text-transform:none;font-size:12px">(the export includes every caseworker — pick yours; your choice is remembered)</span></div>
+      <div id="sync-pcw-list" style="margin-bottom:4px"></div>
+      <div style="font-size:12px;margin-bottom:10px"><a href="#" onclick="syncSelAll(true);return false" style="color:var(--accent)">Select all</a> &nbsp;·&nbsp; <a href="#" onclick="syncSelAll(false);return false" style="color:var(--accent)">None</a></div>
+      <div class="sync-summary" id="sync-summary"></div>
+      <div id="sync-results"></div>
+      <div style="margin-top:14px"><button class="btn sm" onclick="syncBackToInput()">&#8592; Load a different roster</button></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="dismissModalById('sync-modal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- PHONE-CASELOAD CLIENT MODAL (supervisor only) -->
+<div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Persistent critical banners (sync write failures etc.) -->
+<div id="app-banners" aria-live="assertive"></div>
+
+<!-- In-app confirm / prompt dialog (Task 4) -->
+<div class="modal-overlay" id="app-dialog" role="dialog" aria-modal="true" aria-labelledby="app-dialog-title">
+  <div class="modal">
+    <div class="modal-title" id="app-dialog-title"></div>
+    <div id="app-dialog-body"></div>
+    <div id="app-dialog-input-wrap" style="display:none;margin-top:12px">
+      <input type="text" id="app-dialog-input" style="width:100%">
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="app-dialog-cancel" onclick="_appDialogClose(_appDialogIsPrompt?null:false)">Cancel</button>
+      <button class="btn primary" id="app-dialog-confirm">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Alert modal -->
+<div class="modal-overlay" id="alert-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="alert-modal-title">
+    <div class="modal-title" id="alert-modal-title">Log Alert</div>
+    <div class="form-grid">
+      <div class="form-group"><label>Client</label>
+        <select id="al-client" onchange="onAlertClientChange()"><option value="">-- Select client --</option></select>
+      </div>
+      <div class="form-group"><label>Violation category</label>
+        <select id="al-cat" onchange="onAlertCatChange()">
+          <option value="signal">GPS signal loss / battery</option>
+          <option value="tamper">Equipment tamper</option>
+          <option value="zone">Exclusion / inclusion zone</option>
+          <option value="arrest">New arrest / custody</option>
+          <option value="cam">CAM / alcohol</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Alert type <span style="font-weight:400;text-transform:none;font-size:12px">(appears in the report wording)</span></label>
+        <select id="al-type"></select>
+      </div>
+      <div class="form-group" id="al-type-other-wrap" style="display:none"><label>Custom alert wording</label><input type="text" id="al-type-other" placeholder="e.g. Inclusion zone"></div>
+    </div>
+    <div class="form-grid" id="al-manual-row" style="display:none">
+      <div class="form-group"><label>Client name (Last, First)</label><input id="al-manual-name" placeholder="Doe, John"></div>
+      <div class="form-group"><label>Case number</label><input id="al-manual-case" placeholder="CR-26-XXXXXX"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Assigned monitor <span style="font-weight:400;text-transform:none;font-size:12px">(whose caseload this is — powers Start of Day visibility for that staffer)</span></label><select id="al-staff"></select></div>
+    </div>
+    <div class="form-grid three">
+      <div class="form-group"><label>Honorific</label><select id="al-honorific"><option value="Mr.">Mr.</option><option value="Ms.">Ms.</option><option value="">none</option></select></div>
+      <div class="form-group"><label>Alert date</label><input type="date" id="al-date"></div>
+      <div class="form-group"><label>Alert time (24h)</label><input type="time" id="al-time"></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Time/date phrasing in report</label>
+        <select id="al-timephrase">
+          <option value="exact">Exact — "at 1757 on 05/17/26"</option>
+          <option value="yesterday evening">"yesterday evening"</option>
+          <option value="this morning">"this morning"</option>
+          <option value="this evening">"this evening"</option>
+          <option value="last night">"last night"</option>
+          <option value="exacttime-reltoday">Exact time today — "at 0002 this morning"</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Disposition</label>
+        <select id="al-disp">
+          <option value="pending">Pending review</option>
+          <option value="resolved-contact">Resolved — client contacted</option>
+          <option value="resolved-equipment">Resolved — equipment issue</option>
+          <option value="unresolved">Unresolved — unable to contact</option>
+          <option value="escalated">Escalated — officer/court notified</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category-specific fields -->
+    <div class="cat-fields" id="catf-zone">
+      <div class="form-grid">
+        <div class="form-group"><label>Exclusion zone address</label><input type="text" id="al-zone-addr" placeholder=""></div>
+        <div class="form-group"><label>Zone status</label>
+          <select id="al-zone-status" onchange="onZoneStatusChange()">
+            <option value="">— not specified —</option>
+            <option value="remains">Remains within the zone</option>
+            <option value="cleared">Cleared the zone</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid" id="al-zone-clear-wrap" style="display:none">
+        <div class="form-group"><label>Cleared at (24h, e.g. 2234)</label><input type="text" id="al-zone-clear-time" placeholder="2234"></div>
+        <div class="form-group"></div>
+      </div>
+    </div>
+    <div class="cat-fields" id="catf-arrest">
+      <div class="form-grid">
+        <div class="form-group"><label>Facility</label><input type="text" id="al-arrest-fac" placeholder=""></div>
+        <div class="form-group"><label>Custody status</label>
+          <select id="al-arrest-status" onchange="onArrestStatusChange()">
+            <option value="remains">Remains incarcerated</option>
+            <option value="released">Released on…</option>
+            <option value="">— not specified —</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid" id="al-arrest-rel-wrap" style="display:none">
+        <div class="form-group"><label>Released date</label><input type="date" id="al-arrest-rel-date"></div>
+        <div class="form-group"></div>
+      </div>
+    </div>
+    <div class="cat-fields" id="catf-cam">
+      <div class="form-grid">
+        <div class="form-group"><label>Consumption reading date(s)</label><input type="text" id="al-cam-cons" placeholder="05/05 and 05/09"></div>
+        <div class="form-group"><label>Tamper-w/-alcohol date(s)</label><input type="text" id="al-cam-tamp" placeholder="05/05, 05/06, 05/07, and 05/11"></div>
+      </div>
+    </div>
+    <div class="cat-fields" id="catf-signal">
+      <div class="clause"><input type="checkbox" id="al-sig-charge"><label for="al-sig-charge">Caused by failure to properly charge the device</label></div>
+    </div>
+
+    <!-- Composable clauses -->
+    <div class="clause-group">
+      <div class="clause-group-title">Contact &amp; response</div>
+      <div class="clause"><input type="checkbox" id="al-c-unreach" onchange="toggleClauseSub('al-c-unreach-sub',this)"><label for="al-c-unreach">Unreachable at listed number</label></div>
+      <div class="clause-sub" id="al-c-unreach-sub"><input type="text" id="al-unreach-phone" placeholder="phone (optional)"></div>
+      <div class="clause"><input type="checkbox" id="al-c-audio"><label for="al-c-audio">Did not respond to audio commands before signal loss</label></div>
+      <div class="clause"><input type="checkbox" id="al-c-vm" onchange="toggleClauseSub('al-c-vm-sub',this)"><label for="al-c-vm">Voice messages left instructing client to contact <span class="agency-name">the agency</span></label></div>
+      <div class="clause-sub" id="al-c-vm-sub"><input type="text" id="al-vm-phone" placeholder="number called (optional)"></div>
+      <div class="clause"><input type="checkbox" id="al-c-nonum"><label for="al-c-nonum">Client has not provided a contact number</label></div>
+      <div class="clause"><input type="checkbox" id="al-c-leave" onchange="toggleClauseSub('al-c-leave-sub',this)"><label for="al-c-leave">Contacted &amp; instructed to leave the area (zone)</label></div>
+      <div class="clause-sub" id="al-c-leave-sub">
+        <select id="al-leave-outcome">
+          <option value="agreed-failed">Agreed but failed to comply</option>
+          <option value="refused">Refused</option>
+          <option value="complied">Complied / left the area</option>
+        </select>
+        <input type="text" id="al-leave-reason" placeholder="refusal reason (optional)">
+      </div>
+    </div>
+    <div class="clause-group">
+      <div class="clause-group-title">Location &amp; status</div>
+      <div class="clause"><input type="checkbox" id="al-c-gps" onchange="toggleClauseSub('al-c-gps-sub',this)"><label for="al-c-gps">Last GPS location known</label></div>
+      <div class="clause-sub" id="al-c-gps-sub">
+        <input type="text" id="al-gps-addr" placeholder="">
+        <label style="font-size:12px;display:flex;align-items:center;gap:5px;white-space:nowrap"><input type="checkbox" id="al-gps-excl" style="width:14px;height:14px"> excluded address</label>
+      </div>
+      <div class="clause"><input type="checkbox" id="al-c-nomove"><label for="al-c-nomove">Device has not moved since the alert</label></div>
+      <div class="clause"><input type="checkbox" id="al-c-atexcl"><label for="al-c-atexcl">GPS places client at the excluded address during the violation</label></div>
+      <div class="clause"><input type="checkbox" id="al-c-unmon"><label for="al-c-unmon">Remains unmonitored as of this report</label></div>
+      <div class="clause"><input type="checkbox" id="al-c-notinc"><label for="al-c-notinc">Not currently incarcerated</label></div>
+    </div>
+    <div class="form-grid full">
+      <div class="form-group"><label>Additional notes <span style="font-weight:400;text-transform:none;font-size:12px">(appended verbatim)</span></label><textarea id="al-extra" style="min-height:48px" placeholder="Anything the toggles don't cover…"></textarea></div>
+    </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Court notification</label>
+        <div class="radio-group" style="height:auto;padding-top:4px">
+          <label><input type="radio" name="al-court-req" value="1" checked> Required</label>
+          <label><input type="radio" name="al-court-req" value="0"> Not required</label>
+        </div>
+      </div>
+      <div class="form-group"><label>Court / officer email (optional)</label><input type="email" id="al-notify" placeholder=""></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="dismissModalById('alert-modal')">Cancel</button>
+      <button class="btn primary" onclick="saveAlert()">Save alert</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quick find (Ctrl+K) -->
+<div class="palette-overlay" id="palette-overlay" onclick="if(event.target===this)closePalette()">
+  <div class="palette" role="dialog" aria-label="Quick find">
+    <input type="text" id="palette-input" placeholder="Find a client&hellip;" oninput="paletteSearch()" autocomplete="off">
+    <div class="palette-results" id="palette-results"></div>
+    <div class="palette-foot"><span><kbd>&#8593;&#8595;</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</div>
